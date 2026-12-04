@@ -524,3 +524,75 @@ tbody tr.fila-interactiva:hover {
   .resumen-balanza { grid-template-columns: 1fr; }
   .titulo-editorial { font-size: 1.38rem; }
 }
+/* Vista móvil  */
+.chips-movil-container {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .treemap-escritorio {
+    display: none !important;
+  }
+
+  .chips-movil-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .chip-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+  }
+
+  .chip-tema .chip-badge {
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .chip-tema.activo {
+    background-color: #6b1d2f; /* Vinotinto Servanda */
+    border-color: #6b1d2f;
+    color: #ffffff;
+  }
+
+  .chip-tema.activo .chip-badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+}
+/* Logo central en la dona de Sentido del Fallo */
+.contenedor-dona-logo {
+  position: relative;
+  width: 100%;
+}
+
+.logo-centro-dona {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92px;
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 1;
+}

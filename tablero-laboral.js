@@ -313,6 +313,23 @@ function actualizarPanorama() {
       data: treeData
     }]
   });
+  // Renderizar píldoras táctiles para móvil
+  const contenedorChips = document.getElementById('chips-temas-movil');
+  if (contenedorChips) {
+    contenedorChips.innerHTML = treeData.map(item => `
+      <button type="button" class="chip-tema" data-macro="${item.name}">
+        <span>${item.name}</span>
+        <span class="chip-badge">${item.value}</span>
+      </button>
+    `).join('');
+
+    contenedorChips.querySelectorAll('.chip-tema').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const macro = btn.dataset.macro;
+        graficas.treemap.dispatchAction({ type: 'click', name: macro });
+      });
+    });
+  }
   const meses = Array.from(new Set(filtrados.map(d => d.claveMes).filter(m => m !== 'Sin fecha'))).sort();
   graficas.marea.setOption({
     textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
