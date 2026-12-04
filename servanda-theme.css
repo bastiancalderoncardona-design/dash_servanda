@@ -587,12 +587,12 @@ tbody tr.fila-interactiva:hover {
 
 .logo-centro-dona {
   position: absolute;
-  top: 50%;
+  top: 47%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 92px;
+  width: 145px;
   height: auto;
-  opacity: 0.9;
+  opacity: 0.95;
   pointer-events: none;
   z-index: 1;
 }
