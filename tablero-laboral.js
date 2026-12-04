@@ -144,7 +144,7 @@ function transformarDatosEnMemoria(filasPrivado, filasPublico) {
       timestamp: fecha.timestamp,
       macroTema: macro,
       nivelesCascada: niveles,
-      razonClave: (fila.Razon_Clave || macro).trim(),
+      razonClave: resolverRazonClave({ razonClave: fila.Razon_Clave || macro, nivelesCascada: niveles }),
       medioDefensa: sector === 'Sector Público'
         ? limpiarMedioDefensa(fila.Clase_Proceso)
         : 'Recurso Extraordinario de Casación',
