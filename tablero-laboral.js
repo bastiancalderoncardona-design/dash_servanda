@@ -9,9 +9,9 @@ const CONFIG = {
   colores: {
     vinotinto: '#7A1C2E',
     pizarra: '#2C3E50',
-    dorado: '#B58938',
+    dorado: '#3F3F46',
     grisSuave: '#E2E8F0',
-    paletaTreemap: ['#7A1C2E', '#2C3E50', '#9E2A3F', '#3D566E', '#B58938', '#4A6B82', '#5C1523']
+    paletaTreemap: ['#7A1C2E', '#2C3E50', '#9E2A3F', '#3D566E', '#3F3F46', '#4A6B82', '#5C1523']
   }
 };
 

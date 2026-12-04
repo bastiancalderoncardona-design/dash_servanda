@@ -4,7 +4,7 @@
   --color-vinotinto-suave: rgba(122, 28, 46, 0.10);
   --color-pizarra: #2C3E50;
   --color-pizarra-suave: rgba(44, 62, 80, 0.10);
-  --color-dorado: #B58938;
+  --color-dorado: ##3F3F46;
   --color-fondo: #F5F6F8;
   --color-tarjeta: #FFFFFF;
   --color-borde: #E2E6EC;
@@ -435,8 +435,8 @@ tbody tr.fila-interactiva:hover {
 }
 
 .pill-mixto {
-  background: rgba(181, 137, 56, 0.15);
-  color: #8A6522;
+  background: #E4E4E7;
+  color: #27272A;
 }
 
 /* --- detalles --- */
