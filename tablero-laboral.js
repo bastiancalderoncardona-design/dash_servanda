@@ -174,7 +174,20 @@ function copiarAlPortapapeles(texto, boton) {
     }, 1400);
   });
 }
+function resolverRazonClave(item) {
+  const razon = (item.razonClave || '').trim();
+  const esGenerica = !razon ||
+                     razon.toLowerCase().startsWith('otro criterio') ||
+                     razon.toLowerCase() === 'sin especificar';
 
+  if (esGenerica && Array.isArray(item.niveles) && item.niveles.length > 0) {
+    const validos = item.niveles.filter(n => n && n.trim() !== '');
+    if (validos.length > 0) {
+      return validos[validos.length - 1];
+    }
+  }
+  return razon || 'Criterio jurisprudencial consolidado';
+}
 function abrirModalDetalle(item) {
   document.getElementById('modal-sector').textContent =
     item.sector === 'Sector Privado'
@@ -184,7 +197,7 @@ function abrirModalDetalle(item) {
   document.getElementById('modal-titulo-radicado').textContent = item.radicado;
   document.getElementById('modal-meta').textContent =
     `Fecha: ${item.fechaTexto} · Sentido: ${item.parteOriginal}`;
-  document.getElementById('modal-razon').textContent = item.razonClave;
+  document.getElementById('modal-razon').textContent = resolverRazonClave(item);
 
   // Renderizar niveles de la columna C en cascada escalonada
   const contenedorCascada = document.getElementById('modal-cascada');
