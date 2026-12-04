@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servanda | Observatorio Jurisprudencial Laboral y Público</title>
+
+  <!-- Tipografías institucionales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Sistema visual compartido -->
+  <link rel="stylesheet" href="./servanda-theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+  <main class="contenedor-tablero">
+
+    <!-- Navegación  -->
+    <nav class="barra-pestanas" aria-label="Vistas del observatorio">
+      <button class="tab-btn activa" data-tab="panorama">1. Panorama Comparado</button>
+      <button class="tab-btn" data-tab="privado">2. Sector Privado </button>
+      <button class="tab-btn" data-tab="publico">3. Sector Público </button>
+    </nav>
+
+    <!-- Panorama comparado -->
+    <section id="vista-panorama" class="vista-pestana activa">
+      <header class="encabezado-tablero">
+        <div>
+          <div class="marca-eyebrow">Servanda · Observatorio Jurisprudencial</div>
+          <h1 class="titulo-editorial">Panorama Comparado: Laboral y Función Pública</h1>
+          <p class="subtitulo-editorial">
+            Corte Suprema de Justicia  y Consejo de Estado 
+          </p>
+        </div>
+
+        <div class="barra-controles">
+          <button class="btn-filtro activo" data-sector="TODOS">Todos los sectores</button>
+          <button class="btn-filtro" data-sector="Sector Privado">Sector Privado</button>
+          <button class="btn-filtro" data-sector="Sector Público">Sector Público</button>
+          <button id="btn-reset-panorama" class="btn-limpiar">✕ Limpiar selección</button>
+        </div>
+      </header>
+
+      <section class="grid-kpis">
+        <article class="tarjeta-kpi acento-vinotinto">
+          <div class="kpi-etiqueta">Providencias Analizadas</div>
+          <div class="kpi-valor" id="kpi-total">—</div>
+          <div class="kpi-detalle" id="kpi-sub-total">Cargando base de datos...</div>
+        </article>
+
+        <article class="tarjeta-kpi">
+          <div class="kpi-etiqueta">Fallo Favorable Trabajador / Servidor</div>
+          <div class="kpi-valor" id="kpi-favor-trabajador">—</div>
+          <div class="kpi-detalle" id="kpi-sub-trabajador">—</div>
+        </article>
+
+        <article class="tarjeta-kpi">
+          <div class="kpi-etiqueta">Fallo Favorable Empleador / Entidad</div>
+          <div class="kpi-valor" id="kpi-favor-empleador">—</div>
+          <div class="kpi-detalle" id="kpi-sub-empleador">—</div>
+        </article>
+
+        <article class="tarjeta-kpi acento-vinotinto">
+          <div class="kpi-etiqueta">Criterio Jurídico Predominante</div>
+          <div class="kpi-valor" id="kpi-tema-top" style="font-size: 1.2rem; padding-top: 6px;">—</div>
+          <div class="kpi-detalle" id="kpi-sub-tema">—</div>
+        </article>
+      </section>
+
+      <section class="bento-grid">
+        <article class="tarjeta-bento col-5">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Sentido del Fallo</h2>
+            </div>
+            <span class="badge-interaccion">Filtro activo</span>
+          </div>
+          <div id="grafica-dona" class="lienzo-grafica"></div>
+        </article>
+
+        <article class="tarjeta-bento col-7">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Mapa de Conflictos Jurídicos</h2>
+            <span class="badge-interaccion">Filtro cruzado</span>
+          </div>
+          <div id="grafica-treemap" class="lienzo-grafica"></div>
+        </article>
+
+        <article class="tarjeta-bento col-12">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Evolución Temporal de Providencias</h2>
+            </div>
+            <span class="badge-interaccion" id="etiqueta-filtro-panorama">Vista completa</span>
+          </div>
+          <div id="grafica-marea" class="lienzo-grafica marea"></div>
+        </article>
+      </section>
+    </section>
+
+    <!-- Sector Privado -->
+    <section id="vista-privado" class="vista-pestana">
+      <header class="encabezado-tablero">
+        <div>
+          <div class="marca-eyebrow">Sala de Casación Laboral · Corte Suprema de Justicia</div>
+          <h1 class="titulo-editorial">Sector Privado y Seguridad Social</h1>
+          <p class="subtitulo-editorial">
+            Balanza de victorias judiciales, frecuencia temática y consulta de radicados
+          </p>
+        </div>
+        <div class="barra-controles">
+          <button id="btn-reset-privado" class="btn-limpiar">✕ Limpiar filtro de tema</button>
+        </div>
+      </header>
+
+      <section class="bento-grid">
+        <!-- Medidor Media Luna  -->
+        <article class="tarjeta-bento col-5">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Balanza de Victorias Judiciales</h2>
+            </div>
+            <span class="badge-interaccion" id="badge-total-privado">0 fallos</span>
+          </div>
+
+          <div id="gauge-privado" class="lienzo-grafica medialuna"></div>
+
+          <div class="resumen-balanza">
+            <div class="dato-balanza">
+              <div class="dato-balanza-num vinotinto" id="priv-num-trabajador">0</div>
+              <div class="dato-balanza-lbl">Colaborador</div>
+            </div>
+            <div class="dato-balanza">
+              <div class="dato-balanza-num" id="priv-num-empleador">0</div>
+              <div class="dato-balanza-lbl">Empleador / Fondo</div>
+            </div>
+            <div class="dato-balanza">
+              <div class="dato-balanza-num dorado" id="priv-num-mixto">0</div>
+              <div class="dato-balanza-lbl">Fallo Mixto / N.A.</div>
+            </div>
+          </div>
+
+          <div class="caja-decision-principal">
+            <strong>Principal criterio determinante del fallo</strong>
+            <span id="priv-decision-principal">—</span>
+          </div>
+        </article>
+
+        <!-- Gráfico de barras por tema -->
+        <article class="tarjeta-bento col-7">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Sentencias por Eje Temático</h2>
+            </div>
+            <span class="badge-interaccion">Clic para filtrar</span>
+          </div>
+          <div id="barras-privado" class="lienzo-grafica"></div>
+        </article>
+
+        <!-- Matriz de sentencias -->
+        <article class="tarjeta-bento col-12">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Matriz de Sentencias · Sector Privado</h2>
+            </div>
+            <div class="barra-busqueda-matriz">
+              <input type="search" id="busqueda-privado" class="input-busqueda" placeholder="Buscar por radicado o razón clave..." />
+            </div>
+          </div>
+
+          <div class="contenedor-tabla">
+            <table>
+              <thead>
+                <tr>
+                  <th>Radicado</th>
+                  <th>Fecha</th>
+                  <th>Razón Clave</th>
+                  <th>Sentido del Fallo</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-privado"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- Sector Público -->
+    <section id="vista-publico" class="vista-pestana">
+      <header class="encabezado-tablero">
+        <div>
+          <div class="marca-eyebrow">Sección Segunda · Consejo de Estado</div>
+          <h1 class="titulo-editorial">Sector Público y Carrera Administrativa</h1>
+          <p class="subtitulo-editorial">
+            Balanza de victorias judiciales, medios de control y consulta de radicados
+          </p>
+        </div>
+        <div class="barra-controles">
+          <button id="btn-reset-publico" class="btn-limpiar">✕ Limpiar filtro de tema</button>
+        </div>
+      </header>
+
+      <section class="bento-grid">
+        <!-- Medidor Media Luna  -->
+        <article class="tarjeta-bento col-5">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Balanza de Victorias Judiciales</h2>
+            </div>
+            <span class="badge-interaccion" id="badge-total-publico">0 fallos</span>
+          </div>
+
+          <div id="gauge-publico" class="lienzo-grafica medialuna"></div>
+
+          <div class="resumen-balanza">
+            <div class="dato-balanza">
+              <div class="dato-balanza-num vinotinto" id="pub-num-trabajador">0</div>
+              <div class="dato-balanza-lbl">Servidor Público</div>
+            </div>
+            <div class="dato-balanza">
+              <div class="dato-balanza-num" id="pub-num-empleador">0</div>
+              <div class="dato-balanza-lbl">Entidad Pública</div>
+            </div>
+            <div class="dato-balanza">
+              <div class="dato-balanza-num dorado" id="pub-num-mixto">0</div>
+              <div class="dato-balanza-lbl">Fallo Mixto / N.A.</div>
+            </div>
+          </div>
+
+          <div class="caja-decision-principal">
+            <strong>Principal criterio determinante del fallo</strong>
+            <span id="pub-decision-principal">—</span>
+          </div>
+        </article>
+
+        <!-- Gráfico de barras por tema -->
+        <article class="tarjeta-bento col-7">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Sentencias por Eje Temático</h2>
+            </div>
+            <span class="badge-interaccion">Clic para filtrar</span>
+          </div>
+          <div id="barras-publico" class="lienzo-grafica"></div>
+        </article>
+
+        <!-- Matriz de sentencias -->
+        <article class="tarjeta-bento col-12">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Matriz de Sentencias · Sector Público</h2>
+            </div>
+            <div class="barra-busqueda-matriz">
+              <input type="search" id="busqueda-publico" class="input-busqueda" placeholder="Buscar por radicado, acción o razón clave..." />
+            </div>
+          </div>
+
+          <div class="contenedor-tabla">
+            <table>
+              <thead>
+                <tr>
+                  <th>Radicado</th>
+                  <th>Fecha</th>
+                  <th>Medio de Defensa / Acción</th>
+                  <th>Razón Clave</th>
+                  <th>Sentido del Fallo</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-publico"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Cascada temática -->
+  <div id="modal-detalle" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-radicado">
+    <div class="modal-tarjeta">
+      <div class="modal-top">
+        <div>
+          <div class="marca-eyebrow" id="modal-sector">Sector</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:2px;">
+            <h3 class="titulo-editorial" id="modal-titulo-radicado" style="font-size:1.35rem;">SL0000-2026</h3>
+            <button id="modal-btn-copiar" class="btn-copiar">Copiar radicado</button>
+          </div>
+          <p class="subtitulo-editorial" id="modal-meta">Fecha · Sentido del fallo</p>
+        </div>
+        <button id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar detalle">✕</button>
+      </div>
+
+      <div class="caja-decision-principal" style="margin-top:0;">
+        <strong>Razón Clave / Criterio Jurídico</strong>
+        <span id="modal-razon">—</span>
+      </div>
+
+      <div style="margin-top:16px;">
+        <span class="kpi-etiqueta">Ruta Temática de la Providencia (Cascada)</span>
+        <div id="modal-cascada" class="cascada-tema"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lógica de datos y gráficas -->
+  <script src="./tablero-laboral.js"></script>
+</body>
+</html>
