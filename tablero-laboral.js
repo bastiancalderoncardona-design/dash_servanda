@@ -174,20 +174,24 @@ function copiarAlPortapapeles(texto, boton) {
     }, 1400);
   });
 }
+
 function resolverRazonClave(item) {
   const razon = (item.razonClave || '').trim();
-  const esGenerica = !razon ||
-                     razon.toLowerCase().startsWith('otro criterio') ||
-                     razon.toLowerCase() === 'sin especificar';
+  const normalizada = razon.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const esGenerica = !normalizada ||
+                     normalizada.includes('otro criterio') ||
+                     normalizada.includes('sin especificar') ||
+                     normalizada === 'no aplica';
 
-  if (esGenerica && Array.isArray(item.niveles) && item.niveles.length > 0) {
-    const validos = item.niveles.filter(n => n && n.trim() !== '');
+  if (esGenerica && Array.isArray(item.nivelesCascada) && item.nivelesCascada.length > 0) {
+    const validos = item.nivelesCascada.filter(n => n && n.trim() !== '');
     if (validos.length > 0) {
       return validos[validos.length - 1];
     }
   }
   return razon || 'Criterio jurisprudencial consolidado';
 }
+
 function abrirModalDetalle(item) {
   document.getElementById('modal-sector').textContent =
     item.sector === 'Sector Privado'
