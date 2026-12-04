@@ -313,11 +313,11 @@ function actualizarPanorama() {
       data: treeData
     }]
   });
-  // Renderizar píldoras táctiles para móvil
+// Renderizar píldoras táctiles para móvil
   const contenedorChips = document.getElementById('chips-temas-movil');
   if (contenedorChips) {
     contenedorChips.innerHTML = treeData.map(item => `
-      <button type="button" class="chip-tema" data-macro="${item.name}">
+      <button type="button" class="chip-tema ${estado.panoramaTema === item.name ? 'activo' : ''}" data-macro="${item.name}">
         <span>${item.name}</span>
         <span class="chip-badge">${item.value}</span>
       </button>
@@ -326,7 +326,8 @@ function actualizarPanorama() {
     contenedorChips.querySelectorAll('.chip-tema').forEach(btn => {
       btn.addEventListener('click', () => {
         const macro = btn.dataset.macro;
-        graficas.treemap.dispatchAction({ type: 'click', name: macro });
+        estado.panoramaTema = estado.panoramaTema === macro ? null : macro;
+        actualizarPanorama();
       });
     });
   }
