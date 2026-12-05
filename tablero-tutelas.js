@@ -352,7 +352,7 @@ function actualizarBarras(filasBaseSinDerecho) {
   });
 }
 
-// 4. Bloque editorial dinámico + Diccionario normativo (separando causales de amparo vs. negativa)
+// 4. Bloque editorial dinámico 
 function actualizarResumenEditorial(filasActivas) {
   const total = filasActivas.length;
   const listaConcedidas = filasActivas.filter(r => esConcedida(r.Decision));
