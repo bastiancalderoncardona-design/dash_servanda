@@ -352,19 +352,28 @@ function actualizarBarras(filasBaseSinDerecho) {
   });
 }
 
-// 4. Bloque editorial 
+// 4. Bloque editorial dinámico + Diccionario normativo (separando causales de amparo vs. negativa)
 function actualizarResumenEditorial(filasActivas) {
   const total = filasActivas.length;
-  const concedidas = filasActivas.filter(r => esConcedida(r.Decision)).length;
+  const listaConcedidas = filasActivas.filter(r => esConcedida(r.Decision));
+  const listaDenegadas = filasActivas.filter(r => !esConcedida(r.Decision));
+
+  const concedidas = listaConcedidas.length;
+  const denegadas = listaDenegadas.length;
   const tasa = total > 0 ? Math.round((concedidas / total) * 100) : 0;
 
-  // Concepto_Clave más frecuente en el subconjunto
-  const conteoConceptos = {};
-  filasActivas.forEach(r => {
-    const c = (r.Concepto_Clave || "").trim();
-    if (c) conteoConceptos[c] = (conteoConceptos[c] || 0) + 1;
-  });
-  const topConcepto = Object.entries(conteoConceptos).sort((a, b) => b[1] - a[1])[0];
+  // Helper para hallar el concepto más frecuente dentro de un subgrupo
+  const obtenerTopConcepto = (sublista) => {
+    const conteo = {};
+    sublista.forEach(r => {
+      const c = (r.Concepto_Clave || "").trim();
+      if (c) conteo[c] = (conteo[c] || 0) + 1;
+    });
+    return Object.entries(conteo).sort((a, b) => b[1] - a[1])[0] || null;
+  };
+
+  const topAmparo = obtenerTopConcepto(listaConcedidas);
+  const topNegativa = obtenerTopConcepto(listaDenegadas);
 
   const areaRef = filasActivas[0]?.Area_Tematica || "";
   const ficha = obtenerFichaNormativa(filtroDerecho, areaRef);
@@ -376,7 +385,19 @@ function actualizarResumenEditorial(filasActivas) {
 
   document.getElementById("pulso-tasa").textContent = total > 0 ? `${tasa}%` : "—%";
   document.getElementById("pulso-volumen").textContent = `${total} ${total === 1 ? "fallo" : "fallos"}`;
-  document.getElementById("pulso-concepto").textContent = topConcepto ? topConcepto[0] : "Sin registros";
+
+  // En la métrica superior mostramos el eje de amparo si predomina la concesión, o el de negativa si predomina el rechazo
+  const labelPulso = document.querySelector("#pulso-concepto").previousElementSibling;
+  if (concedidas >= denegadas && topAmparo) {
+    if (labelPulso) labelPulso.textContent = "Eje de Amparo";
+    document.getElementById("pulso-concepto").textContent = topAmparo[0];
+  } else if (topNegativa) {
+    if (labelPulso) labelPulso.textContent = "Causal de Negativa";
+    document.getElementById("pulso-concepto").textContent = topNegativa[0];
+  } else {
+    if (labelPulso) labelPulso.textContent = "Concepto Recurrente";
+    document.getElementById("pulso-concepto").textContent = "Sin registros";
+  }
 
   const contextoAccionado =
     filtroAccionado === "TODOS"
@@ -390,12 +411,17 @@ function actualizarResumenEditorial(filasActivas) {
     const sujeto = filtroDerecho
       ? `En materia de ${filtroDerecho}`
       : "En el consolidado general de acciones de tutela revisadas";
-    const cierreConcepto = topConcepto
-      ? ` El eje fáctico predominante se concentra en «${topConcepto[0]}» (${topConcepto[1]} ${topConcepto[1] === 1 ? "caso" : "casos"}).`
+
+    const fraseAmparo = topAmparo
+      ? `, destacando «${topAmparo[0]}» como el principal supuesto de protección (${topAmparo[1]} ${topAmparo[1] === 1 ? "caso" : "casos"})`
+      : "";
+
+    const fraseNegativa = denegadas > 0 && topNegativa
+      ? ` Por su parte, en los ${denegadas} fallos denegados o revocados (${100 - tasa}%), la causal más recurrente fue «${topNegativa[0]}».`
       : "";
 
     document.getElementById("resumen-narrativa").textContent =
-      `${sujeto}, la Corte Constitucional amparó el derecho invocado en el ${tasa}% de las decisiones analizadas (${concedidas} de ${total} providencias ${contextoAccionado}).${cierreConcepto}`;
+      `${sujeto}, la Corte Constitucional amparó el derecho invocado en el ${tasa}% de las decisiones (${concedidas} de ${total} providencias ${contextoAccionado})${fraseAmparo}.${fraseNegativa}`;
   }
 
   document.getElementById("norma-articulo").textContent = ficha.articulo;
