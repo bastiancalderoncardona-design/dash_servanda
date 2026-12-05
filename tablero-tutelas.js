@@ -3,7 +3,7 @@ const SHEET_ID = "1vYbTzVAsrOxJsqu9bpURZj8TnFbpIlVLCRx9Fnj0nKg";
 const SHEET_NAME = "Tutelas";
 const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-// Diccionario normativo 
+// Diccionario normativo inmutable (Constitución de 1991 y Sentencias Hito)
 const DICCIONARIO_CONSTITUCIONAL = [
   {
     keywords: ["salud", "vida digna", "diagnostico", "medicamento"],
@@ -61,6 +61,7 @@ const RESPALDO_ACCION_TUTELA = {
   hito: "Decreto 1069 de 2015 (Reglas de reparto) · Sentencia SU-961 de 1999 (Inmediatez y subsidiariedad)."
 };
 
+// Estado global de la vista
 let datosTutelas = [];
 let filtroAccionado = "TODOS";
 let filtroDerecho = null;
@@ -68,6 +69,7 @@ let textoBusqueda = "";
 let chartBarras = null;
 let chartsSemidonas = [];
 
+// Utilidades de texto
 function normalizarTexto(str) {
   return (str || "")
     .toString()
@@ -90,7 +92,7 @@ function obtenerFichaNormativa(derechoSeleccionado, areaReferencia = "") {
     item.keywords.some(kw => textoDerecho.includes(kw))
   );
 
-  // Nivel 1 de respaldo: si no hay match por derecho
+  // Nivel 1 de respaldo: buscar por Area_Tematica si el derecho puntual no hizo match
   if (!match && areaReferencia) {
     const textoArea = normalizarTexto(areaReferencia);
     match = DICCIONARIO_CONSTITUCIONAL.find(item =>
@@ -106,6 +108,7 @@ function obtenerFichaNormativa(derechoSeleccionado, areaReferencia = "") {
   };
 }
 
+// Carga desde Google Sheets (GViz JSON)
 async function cargarDatosTutelas() {
   try {
     const resp = await fetch(GVIZ_URL);
@@ -170,7 +173,7 @@ function actualizarBalanza(filas) {
   document.getElementById("svg-pct-concede").textContent = total > 0 ? `${pctConcede}%` : "—";
   document.getElementById("svg-pct-deniega").textContent = total > 0 ? `${pctDeniega}%` : "—";
 
-  const diferencia = (pctConcede - pctDeniega) / 100; // rango -1 a +1
+  const diferencia = (pctConcede - pctDeniega) / 100;
   const angulo = -(diferencia * 14);
 
   const viga = document.getElementById("balanza-viga-grupo");
@@ -186,12 +189,36 @@ function actualizarBalanza(filas) {
   }
 }
 
-// 2. Cuatro Semi-Donas 
+// Selector desplegable de derechos en matriz (sincronizado)
+function actualizarSelectorDerechos(filasBaseSinDerecho) {
+  const select = document.getElementById("select-derecho-matriz");
+  if (!select) return;
+
+  const conteo = {};
+  filasBaseSinDerecho.forEach(r => {
+    const der = (r.Derecho_Fundamental || "").trim();
+    if (der) conteo[der] = (conteo[der] || 0) + 1;
+  });
+
+  const derechosOrdenados = Object.entries(conteo).sort((a, b) => a[0].localeCompare(b[0], "es"));
+
+  select.innerHTML =
+    `<option value="">Todos los derechos (${filasBaseSinDerecho.length})</option>` +
+    derechosOrdenados
+      .map(([nombre, cant]) => {
+        const selected = filtroDerecho && normalizarTexto(filtroDerecho) === normalizarTexto(nombre) ? "selected" : "";
+        return `<option value="${nombre}" ${selected}>${nombre} (${cant})</option>`;
+      })
+      .join("");
+}
+
+// 2. Cuatro Semi-Donas con los derechos fundamentales más tutelados
 function actualizarSemiDonas(filasBaseSinDerecho) {
   const contenedor = document.getElementById("contenedor-semidonas");
   chartsSemidonas.forEach(ch => ch.dispose());
   chartsSemidonas = [];
   contenedor.innerHTML = "";
+
   const conteoPorDerecho = {};
   filasBaseSinDerecho.forEach(r => {
     const der = r.Derecho_Fundamental || "Otros Derechos";
@@ -223,11 +250,7 @@ function actualizarSemiDonas(filasBaseSinDerecho) {
     `;
 
     card.addEventListener("click", () => {
-      if (esActivo) {
-        filtroDerecho = null;
-      } else {
-        filtroDerecho = item.nombre;
-      }
+      filtroDerecho = esActivo ? null : item.nombre;
       renderizarTodo();
     });
 
@@ -247,19 +270,19 @@ function actualizarSemiDonas(filasBaseSinDerecho) {
             formatter: `{pct|${pctAmparo}%}\n{sub|Amparo}`,
             rich: {
               pct: {
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: 700,
                 fontFamily: "Plus Jakarta Sans, sans-serif",
                 color: "#7A1C2E",
-                lineHeight: 20,
-                padding: [0, 0, 14, 0]
+                lineHeight: 19,
+                padding: [0, 0, 12, 0]
               },
               sub: {
                 fontSize: 10,
                 fontWeight: 600,
                 fontFamily: "Plus Jakarta Sans, sans-serif",
                 color: "#64748B",
-                padding: [0, 0, 16, 0]
+                padding: [0, 0, 14, 0]
               }
             }
           },
@@ -279,7 +302,7 @@ function actualizarSemiDonas(filasBaseSinDerecho) {
   });
 }
 
-// 3. Gráfico de barras horizontales 
+// 3. Gráfico de barras horizontales apiladas por Derecho Fundamental
 function actualizarBarras(filasBaseSinDerecho) {
   const dom = document.getElementById("grafica-barras-tutelas");
   if (!chartBarras) {
@@ -327,7 +350,7 @@ function actualizarBarras(filasBaseSinDerecho) {
         color: "#1E293B",
         fontSize: 11,
         fontWeight: 600,
-        width: 145,
+        width: 135,
         overflow: "truncate"
       }
     },
@@ -337,7 +360,7 @@ function actualizarBarras(filasBaseSinDerecho) {
         type: "bar",
         stack: "total",
         barMaxWidth: 18,
-        itemStyle: { color: "#7A1C2E", borderRadius: [0, 0, 0, 0] },
+        itemStyle: { color: "#7A1C2E" },
         data: lista.map(i => i.concede)
       },
       {
@@ -352,7 +375,7 @@ function actualizarBarras(filasBaseSinDerecho) {
   });
 }
 
-// 4. Bloque editorial dinámico 
+// 4. Bloque editorial dinámico + Diccionario normativo (separando causales de amparo vs. negativa)
 function actualizarResumenEditorial(filasActivas) {
   const total = filasActivas.length;
   const listaConcedidas = filasActivas.filter(r => esConcedida(r.Decision));
@@ -362,7 +385,6 @@ function actualizarResumenEditorial(filasActivas) {
   const denegadas = listaDenegadas.length;
   const tasa = total > 0 ? Math.round((concedidas / total) * 100) : 0;
 
-  // Helper para hallar el concepto más frecuente dentro de un subgrupo
   const obtenerTopConcepto = (sublista) => {
     const conteo = {};
     sublista.forEach(r => {
@@ -386,8 +408,7 @@ function actualizarResumenEditorial(filasActivas) {
   document.getElementById("pulso-tasa").textContent = total > 0 ? `${tasa}%` : "—%";
   document.getElementById("pulso-volumen").textContent = `${total} ${total === 1 ? "fallo" : "fallos"}`;
 
-  // En la métrica superior mostramos el eje de amparo si predomina la concesión, o el de negativa si predomina el rechazo
-  const labelPulso = document.querySelector("#pulso-concepto").previousElementSibling;
+  const labelPulso = document.getElementById("pulso-concepto-label");
   if (concedidas >= denegadas && topAmparo) {
     if (labelPulso) labelPulso.textContent = "Eje de Amparo";
     document.getElementById("pulso-concepto").textContent = topAmparo[0];
@@ -428,7 +449,7 @@ function actualizarResumenEditorial(filasActivas) {
   document.getElementById("norma-hito").textContent = ficha.hito;
 }
 
-// 5. Matriz editorial limpia 
+// 5. Matriz editorial limpia (sin píldoras ni Ratio_Decidendi)
 function actualizarMatriz(filasActivas) {
   const tbody = document.getElementById("tabla-tutelas");
   const q = normalizarTexto(textoBusqueda);
@@ -484,7 +505,6 @@ function actualizarMatriz(filasActivas) {
     })
     .join("");
 
-  // Botones de copiar radicado
   tbody.querySelectorAll(".btn-copiar").forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
@@ -509,6 +529,7 @@ function renderizarTodo() {
     filtroAccionado !== "TODOS" || filtroDerecho !== null ? "inline-block" : "none";
 
   actualizarBalanza(filasActivas);
+  actualizarSelectorDerechos(filasSinDerecho);
   actualizarSemiDonas(filasSinDerecho);
   actualizarBarras(filasSinDerecho);
   actualizarResumenEditorial(filasActivas);
@@ -527,6 +548,11 @@ function inicializarEventos() {
 
   document.getElementById("btn-limpiar-derecho").addEventListener("click", () => {
     filtroDerecho = null;
+    renderizarTodo();
+  });
+
+  document.getElementById("select-derecho-matriz").addEventListener("change", e => {
+    filtroDerecho = e.target.value || null;
     renderizarTodo();
   });
 

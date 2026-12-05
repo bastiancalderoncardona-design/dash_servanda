@@ -16,6 +16,10 @@
 
   <!-- Estilos específicos de arquitectura editorial y balanza geométrica -->
   <style>
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+
+    /* Filtro segmentado editorial (subrayado, sin píldoras) */
     .barra-controles-editorial {
       display: flex;
       flex-wrap: wrap;
@@ -25,13 +29,14 @@
       padding-bottom: 2px;
     }
 
+    /* Balanza geométrica minimalista */
     .balanza-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 10px 0 6px;
-      min-height: 270px;
+      min-height: 260px;
     }
 
     .balanza-svg {
@@ -104,6 +109,7 @@
       color: var(--color-texto-secundario);
     }
 
+    /* Grid de 4 Semi-Donas Top */
     .grid-semidonas {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -311,15 +317,45 @@
       text-decoration-color: var(--color-vinotinto);
     }
 
+    .select-editorial {
+      min-width: 220px;
+      cursor: pointer;
+      background-color: #FFFFFF;
+    }
+
+    /* Responsividad móvil y tablet */
     @media (max-width: 992px) {
+      .col-4, .col-8 {
+        grid-column: span 12;
+      }
       .grid-semidonas {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 576px) {
+      .balanza-stage {
+        min-height: 220px;
+        padding: 4px 0;
+      }
+      .balanza-svg {
+        max-width: 290px;
+      }
+      .balanza-porcentaje {
+        font-size: 1.35rem;
+      }
       .grid-semidonas {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .tarjeta-semidona {
+        padding: 10px 8px 12px;
+      }
+      .lienzo-semidona {
+        height: 98px;
+      }
+      .semidona-titulo {
+        font-size: 0.76rem;
       }
       .resumen-pulso-fila {
         grid-template-columns: 1fr;
@@ -333,13 +369,21 @@
         border-bottom: none;
         padding-bottom: 0;
       }
+      .barra-busqueda-matriz {
+        width: 100%;
+      }
+      .select-editorial,
+      .input-busqueda {
+        width: 100%;
+        min-width: 0;
+      }
     }
   </style>
 </head>
 <body>
   <main class="contenedor-tablero">
 
-
+    <!-- Encabezado principal -->
     <header class="encabezado-tablero">
       <div>
         <div class="marca-eyebrow">Servanda · Observatorio Constitucional</div>
@@ -357,9 +401,9 @@
       </div>
     </header>
 
-    <!-- Fila Superior: Balanza minimalista -->
+    <!-- Fila Superior: Balanza minimalista (col-4) + 4 Semi-Donas Top (col-8) -->
     <section class="bento-grid">
-      <article class="tarjeta-bento" style="grid-column: span 4;">
+      <article class="tarjeta-bento col-4">
         <div class="tarjeta-header">
           <div>
             <h2 class="tarjeta-titulo">Balanza de Decisiones</h2>
@@ -375,14 +419,23 @@
             <polygon points="170,152 161,195 179,195" fill="#2C3E50" />
             <line x1="125" y1="195" x2="215" y2="195" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round" />
 
+            <!-- Escudo Servanda limpio en el eje superior -->
             <image href="logo.png?v=2" x="142" y="14" width="56" height="66" preserveAspectRatio="xMidYMid meet" />
+
+            <!-- Grupo pivotante de la viga -->
             <g id="balanza-viga-grupo">
+              <!-- Viga horizontal -->
               <line x1="52" y1="148" x2="288" y2="148" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+              <!-- Punto de pivote central -->
               <circle cx="170" cy="148" r="5" fill="#FFFFFF" stroke="#7A1C2E" stroke-width="2.5" />
+
+              <!-- Contrapeso Izquierdo: Concede (Vinotinto) -->
               <g id="contrapeso-izq" class="balanza-contrapeso" transform="translate(68, 124)">
                 <circle cx="0" cy="0" r="20" fill="#7A1C2E" />
                 <text id="svg-pct-concede" x="0" y="-28" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#7A1C2E">—%</text>
               </g>
+
+              <!-- Contrapeso Derecho: No concede / Revoca (Azul Pizarra) -->
               <g id="contrapeso-der" class="balanza-contrapeso" transform="translate(272, 124)">
                 <circle cx="0" cy="0" r="20" fill="#2C3E50" />
                 <text id="svg-pct-deniega" x="0" y="-28" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#2C3E50">—%</text>
@@ -405,7 +458,7 @@
         </div>
       </article>
 
-      <article class="tarjeta-bento" style="grid-column: span 8;">
+      <article class="tarjeta-bento col-8">
         <div class="tarjeta-header">
           <div>
             <h2 class="tarjeta-titulo">Derechos Fundamentales con Mayor Litigiosidad</h2>
@@ -419,7 +472,7 @@
         </div>
       </article>
 
-      <!-- Fila Media: Comparación -->
+      <!-- Fila Media: Comparación en barras (col-6) + Resumen Editorial Constitucional (col-6) -->
       <article class="tarjeta-bento col-6">
         <div class="tarjeta-header">
           <div>
@@ -448,7 +501,7 @@
             <div class="pulso-dato" id="pulso-volumen">0</div>
           </div>
           <div class="pulso-item">
-            <div class="pulso-label">Concepto Recurrente</div>
+            <div class="pulso-label" id="pulso-concepto-label">Eje de Amparo</div>
             <div class="pulso-dato" id="pulso-concepto" style="font-size: 0.92rem; padding-top: 3px;">—</div>
           </div>
         </div>
@@ -464,7 +517,7 @@
         </div>
       </article>
 
-      <!-- Fila Inferior -->
+      <!-- Fila Inferior: Matriz editorial limpia (col-12) -->
       <article class="tarjeta-bento col-12">
         <div class="tarjeta-header">
           <div>
@@ -472,7 +525,10 @@
             <p class="tarjeta-ayuda">Consulta por radicado, derecho fundamental, concepto clave o tipo de accionado</p>
           </div>
           <div class="barra-busqueda-matriz">
-            <input type="search" id="busqueda-tutelas" class="input-busqueda" placeholder="Buscar radicado (ej. T-001/26), derecho o concepto..." />
+            <select id="select-derecho-matriz" class="input-busqueda select-editorial" aria-label="Filtrar por derecho fundamental">
+              <option value="">Todos los derechos fundamentales</option>
+            </select>
+            <input type="search" id="busqueda-tutelas" class="input-busqueda" placeholder="Buscar radicado (ej. T-001/26) o concepto..." />
           </div>
         </div>
 
