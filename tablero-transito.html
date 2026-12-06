@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servanda | Observatorio de Fotomultas y Tránsito en Antioquia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  /* Sistema visual compartido */
+  <link rel="stylesheet" href="./servanda-theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+
+  <style>
+    /* Arquitectura */
+    .layout-transito {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .columna-mapa {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .columna-analitica {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Bloque de marca + Municipio más afectado */
+    .cabecera-mapa-marca {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-borde);
+    }
+
+    .logo-servanda-mapa {
+      width: 52px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .pill-municipio-afectado {
+      background: #FCFAF8;
+      border: 1px solid var(--color-borde);
+      border-left: 3px solid var(--color-vinotinto);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-muni-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-texto-secundario);
+      display: block;
+    }
+
+    .pill-muni-nombre {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--color-pizarra);
+    }
+
+    .pill-muni-dato {
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-vinotinto);
+    }
+
+    .pill-muni-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--color-texto-secundario);
+    }
+
+    .lienzo-mapa-antioquia {
+      width: 100%;
+      height: 510px;
+    }
+
+    .controles-mapa-pie {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--color-borde);
+      padding-top: 10px;
+      font-size: 0.75rem;
+      color: var(--color-texto-secundario);
+    }
+
+    /* Fila de KPIs  */
+    .grid-kpis-dinero {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .tarjeta-kpi-dinero {
+      border-top: 3px solid var(--color-pizarra);
+    }
+
+    .tarjeta-kpi-dinero.recuperable {
+      border-top-color: var(--color-vinotinto);
+      background: #FCFAF8;
+    }
+
+    .kpi-dinero-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-texto-secundario);
+    }
+
+    .kpi-dinero-cifra {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--color-pizarra);
+      margin: 6px 0 4px;
+      line-height: 1.15;
+    }
+
+    .tarjeta-kpi-dinero.recuperable .kpi-dinero-cifra {
+      color: var(--color-vinotinto);
+    }
+
+    .kpi-dinero-detalle {
+      font-size: 0.78rem;
+      color: var(--color-texto-secundario);
+    }
+
+    /* Fila media:  */
+    .grid-dona-ficha {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .lienzo-dona-transito {
+      width: 100%;
+      height: 245px;
+    }
+
+    .ficha-filtro-activo {
+      background: #FCFAF8;
+      border-top: 3px solid var(--color-vinotinto);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lista-datos-ficha {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--color-borde);
+      border-bottom: 1px solid var(--color-borde);
+      padding: 12px 0;
+      margin: 10px 0;
+    }
+
+    .fila-dato-ficha {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+
+    .fila-dato-ficha span {
+      color: var(--color-texto-secundario);
+    }
+
+    .fila-dato-ficha strong {
+      color: var(--color-pizarra);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Estado en matriz */
+    .punto-estado {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .punto-vinotinto { background-color: var(--color-vinotinto); }
+    .punto-pizarra { background-color: var(--color-pizarra); }
+    .punto-neutro { background-color: #94A3B8; }
+
+    .estado-limpio {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .texto-enlace-subtil {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-texto-secundario);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--color-borde);
+      padding: 0;
+    }
+
+    .texto-enlace-subtil:hover {
+      color: var(--color-vinotinto);
+      text-decoration-color: var(--color-vinotinto);
+    }
+
+    .select-editorial {
+      min-width: 190px;
+      cursor: pointer;
+      background-color: #FFFFFF;
+    }
+
+    /* Responsividad  */
+    @media (max-width: 1024px) {
+      .columna-mapa,
+      .columna-analitica {
+        grid-column: span 12;
+      }
+
+    
+      .columna-analitica {
+        order: 1;
+      }
+      .columna-mapa {
+        order: 2;
+      }
+
+      .lienzo-mapa-antioquia {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-kpis-dinero,
+      .grid-dona-ficha {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-dinero-cifra {
+        font-size: 1.42rem;
+      }
+
+      .lienzo-mapa-antioquia {
+        height: 340px;
+      }
+
+      .barra-busqueda-matriz {
+        width: 100%;
+      }
+
+      .select-editorial,
+      .input-busqueda {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor-tablero">
+
+   */Encabezado principal */
+    <header class="encabezado-tablero">
+      <div>
+        <div class="marca-eyebrow">Servanda · Analítica de Tránsito y Defensa Vial</div>
+        <h1 class="titulo-editorial">Fotomultas y Cartera Prescriptible en Antioquia</h1>
+        <p class="subtitulo-editorial">
+          Datos Abiertos · Distribución territorial, estado de cobro y capital viable de defensa
+        </p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="btn-reset-transito" class="btn-limpiar">✕ Ver toda Antioquia</button>
+      </div>
+    </header>
+
+    <section class="layout-transito">
+
+      */Columna izquierda: */
+      <aside class="columna-mapa">
+        <article class="tarjeta-bento">
+          <div class="cabecera-mapa-marca">
+            <img src="logo.png?v=2" alt="Escudo Servanda" class="logo-servanda-mapa" />
+            <div>
+              <div class="marca-eyebrow">Foco Territorial</div>
+              <h2 class="tarjeta-titulo" style="margin: 0;">Mapa de Antioquia</h2>
+              <p class="tarjeta-ayuda" style="margin: 2px 0 0;">Haz clic en una burbuja para filtrar el municipio</p>
+            </div>
+          </div>
+
+          <div class="pill-municipio-afectado" style="margin-top: 14px;">
+            <div>
+              <span class="pill-muni-label" id="lbl-muni-destacado-titulo">Municipio más afectado</span>
+              <span class="pill-muni-nombre" id="lbl-muni-destacado-nombre">Cargando...</span>
+            </div>
+            <div class="pill-muni-dato">
+              <span id="lbl-muni-destacado-monto">$0</span>
+              <span class="pill-muni-sub" id="lbl-muni-destacado-conteo">0 multas</span>
+            </div>
+          </div>
+
+          <div id="mapa-antioquia-burbujas" class="lienzo-mapa-antioquia"></div>
+
+          <div class="controles-mapa-pie">
+            <span>Usa rueda o pellizco para acercar el Valle de Aburrá</span>
+            <button id="btn-centrar-mapa" class="texto-enlace-subtil">Centrar mapa</button>
+          </div>
+        </article>
+      </aside>
+
+      */ KPIs y dona */
+      <div class="columna-analitica">
+
+        */Fila 1 KPIs */
+        <div class="grid-kpis-dinero">
+          <article class="tarjeta-bento tarjeta-kpi-dinero">
+            <span class="kpi-dinero-label">Capital Total en Cartera</span>
+            <div class="kpi-dinero-cifra" id="kpi-dinero-total">$0</div>
+            <span class="kpi-dinero-detalle" id="kpi-total-detalle">0 comparendos registrados</span>
+          </article>
+
+          <article class="tarjeta-bento tarjeta-kpi-dinero recuperable">
+            <span class="kpi-dinero-label">Dinero Recuperable (Prescripción)</span>
+            <div class="kpi-dinero-cifra" id="kpi-dinero-recuperable">$0</div>
+            <span class="kpi-dinero-detalle" id="kpi-recuperable-detalle">0% del capital analizado</span>
+          </article>
+        </div>
+
+        */Fila 2: Dona  */
+        <div class="grid-dona-ficha">
+          <article class="tarjeta-bento">
+            <div class="tarjeta-header">
+              <div>
+                <h2 class="tarjeta-titulo">Estado y Viabilidad</h2>
+                <p class="tarjeta-ayuda">Haz clic en un segmento para filtrar la tabla</p>
+              </div>
+              <button id="btn-limpiar-estado" class="texto-enlace-subtil" style="display:none;">Ver todos</button>
+            </div>
+            <div id="grafica-dona-transito" class="lienzo-dona-transito"></div>
+          </article>
+
+          <article class="tarjeta-bento ficha-filtro-activo">
+            <div>
+              <div class="marca-eyebrow" id="ficha-eyebrow">Panorama Departamental</div>
+              <h2 class="tarjeta-titulo" id="ficha-titulo">Antioquia · Consolidado</h2>
+
+              <div class="lista-datos-ficha">
+                <div class="fila-dato-ficha">
+                  <span>Registros analizados</span>
+                  <strong id="ficha-registros">0 fotomultas</strong>
+                </div>
+                <div class="fila-dato-ficha">
+                  <span>Viables por prescripción</span>
+                  <strong style="color: var(--color-vinotinto);" id="ficha-prescriptibles">0 (0%)</strong>
+                </div>
+                <div class="fila-dato-ficha">
+                  <span>Pendientes no prescritas</span>
+                  <strong id="ficha-vigentes">0</strong>
+                </div>
+                <div class="fila-dato-ficha">
+                  <span>Vigencias registradas</span>
+                  <strong id="ficha-vigencias">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.75rem; color: var(--color-texto-secundario);" id="ficha-nota-pie">
+                Criterio: +1.095 días sin pago
+              </span>
+              <button id="btn-ficha-reset" class="texto-enlace-subtil" style="display:none;">Ver toda Antioquia</button>
+            </div>
+          </article>
+        </div>
+
+        */Matriz de detalle */
+        <article class="tarjeta-bento">
+          <div class="tarjeta-header">
+            <div>
+              <h2 class="tarjeta-titulo">Detalle de Fotomultas</h2>
+              <p class="tarjeta-ayuda">Consulta por municipio, vigencia, fecha o estado de prescripción</p>
+            </div>
+            <div class="barra-busqueda-matriz">
+              <select id="select-municipio-matriz" class="input-busqueda select-editorial" aria-label="Filtrar por municipio">
+                <option value="">Todos los municipios</option>
+              </select>
+              <input type="search" id="busqueda-transito" class="input-busqueda" placeholder="Buscar municipio, año o ID..." />
+            </div>
+          </div>
+
+          <div class="contenedor-tabla">
+            <table>
+              <thead>
+                <tr>
+                  <th>Municipio</th>
+                  <th>Fecha Multa</th>
+                  <th>Vigencia</th>
+                  <th>Valor Multa</th>
+                  <th>Pagado</th>
+                  <th>Viable Prescripción</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-transito"></tbody>
+            </table>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./tablero-transito.js"></script>
+</body>
+</html>
