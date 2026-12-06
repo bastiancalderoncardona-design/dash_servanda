@@ -4,9 +4,7 @@ const SHEET_NAME = "Fotomultas_Antioquia";
 const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
 // GeoJSON 
-const GEOJSON_ANTIOQUIA_URL =
-  "https://raw.githubusercontent.com/caticoa3/colombia_mapa/master/co_2018_MGN_MPIO_POLITICO/05_ANTIOQUIA.geojson";
-
+const GEOJSON_ANTIOQUIA_URL = "./antioquia.geojson";
 
 const COORDENADAS_RESPALDO = {
   medellin: [-75.5812, 6.2442],

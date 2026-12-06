@@ -7,35 +7,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  /* Sistema visual compartido */
   <link rel="stylesheet" href="./servanda-theme.css" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-
   <style>
-    /* Arquitectura */
     .layout-transito {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 20px;
       align-items: start;
     }
-
     .columna-mapa {
       grid-column: span 5;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-
     .columna-analitica {
       grid-column: span 7;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-
-    /* Bloque de marca + Municipio más afectado */
     .cabecera-mapa-marca {
       display: flex;
       align-items: center;
@@ -43,14 +35,12 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--color-borde);
     }
-
     .logo-servanda-mapa {
       width: 52px;
       height: 60px;
       object-fit: contain;
       flex-shrink: 0;
     }
-
     .pill-municipio-afectado {
       background: #FCFAF8;
       border: 1px solid var(--color-borde);
@@ -62,7 +52,6 @@
       align-items: center;
       gap: 10px;
     }
-
     .pill-muni-label {
       font-size: 0.69rem;
       font-weight: 700;
@@ -71,33 +60,28 @@
       color: var(--color-texto-secundario);
       display: block;
     }
-
     .pill-muni-nombre {
       font-family: 'Lora', Georgia, serif;
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--color-pizarra);
     }
-
     .pill-muni-dato {
       text-align: right;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--color-vinotinto);
     }
-
     .pill-muni-sub {
       display: block;
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--color-texto-secundario);
     }
-
     .lienzo-mapa-antioquia {
       width: 100%;
       height: 510px;
     }
-
     .controles-mapa-pie {
       display: flex;
       justify-content: space-between;
@@ -107,23 +91,18 @@
       font-size: 0.75rem;
       color: var(--color-texto-secundario);
     }
-
-    /* Fila de KPIs  */
     .grid-kpis-dinero {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
-
     .tarjeta-kpi-dinero {
       border-top: 3px solid var(--color-pizarra);
     }
-
     .tarjeta-kpi-dinero.recuperable {
       border-top-color: var(--color-vinotinto);
       background: #FCFAF8;
     }
-
     .kpi-dinero-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -131,7 +110,6 @@
       letter-spacing: 0.06em;
       color: var(--color-texto-secundario);
     }
-
     .kpi-dinero-cifra {
       font-size: 1.65rem;
       font-weight: 700;
@@ -139,28 +117,22 @@
       margin: 6px 0 4px;
       line-height: 1.15;
     }
-
     .tarjeta-kpi-dinero.recuperable .kpi-dinero-cifra {
       color: var(--color-vinotinto);
     }
-
     .kpi-dinero-detalle {
       font-size: 0.78rem;
       color: var(--color-texto-secundario);
     }
-
-    /* Fila media:  */
     .grid-dona-ficha {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 16px;
     }
-
     .lienzo-dona-transito {
       width: 100%;
       height: 245px;
     }
-
     .ficha-filtro-activo {
       background: #FCFAF8;
       border-top: 3px solid var(--color-vinotinto);
@@ -168,7 +140,6 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
     .lista-datos-ficha {
       display: flex;
       flex-direction: column;
@@ -178,7 +149,6 @@
       padding: 12px 0;
       margin: 10px 0;
     }
-
     .fila-dato-ficha {
       display: flex;
       justify-content: space-between;
@@ -186,18 +156,14 @@
       gap: 8px;
       font-size: 0.83rem;
     }
-
     .fila-dato-ficha span {
       color: var(--color-texto-secundario);
     }
-
     .fila-dato-ficha strong {
       color: var(--color-pizarra);
       font-weight: 700;
       text-align: right;
     }
-
-    /* Estado en matriz */
     .punto-estado {
       width: 8px;
       height: 8px;
@@ -205,11 +171,9 @@
       display: inline-block;
       flex-shrink: 0;
     }
-
     .punto-vinotinto { background-color: var(--color-vinotinto); }
     .punto-pizarra { background-color: var(--color-pizarra); }
     .punto-neutro { background-color: #94A3B8; }
-
     .estado-limpio {
       display: inline-flex;
       align-items: center;
@@ -217,7 +181,6 @@
       font-weight: 600;
       font-size: 0.82rem;
     }
-
     .texto-enlace-subtil {
       font-size: 0.78rem;
       font-weight: 600;
@@ -229,56 +192,32 @@
       text-decoration-color: var(--color-borde);
       padding: 0;
     }
-
     .texto-enlace-subtil:hover {
       color: var(--color-vinotinto);
       text-decoration-color: var(--color-vinotinto);
     }
-
     .select-editorial {
       min-width: 190px;
       cursor: pointer;
       background-color: #FFFFFF;
     }
-
-    /* Responsividad  */
     @media (max-width: 1024px) {
       .columna-mapa,
       .columna-analitica {
         grid-column: span 12;
       }
-
-    
-      .columna-analitica {
-        order: 1;
-      }
-      .columna-mapa {
-        order: 2;
-      }
-
-      .lienzo-mapa-antioquia {
-        height: 400px;
-      }
+      .columna-analitica { order: 1; }
+      .columna-mapa { order: 2; }
+      .lienzo-mapa-antioquia { height: 400px; }
     }
-
     @media (max-width: 640px) {
       .grid-kpis-dinero,
       .grid-dona-ficha {
         grid-template-columns: 1fr;
       }
-
-      .kpi-dinero-cifra {
-        font-size: 1.42rem;
-      }
-
-      .lienzo-mapa-antioquia {
-        height: 340px;
-      }
-
-      .barra-busqueda-matriz {
-        width: 100%;
-      }
-
+      .kpi-dinero-cifra { font-size: 1.42rem; }
+      .lienzo-mapa-antioquia { height: 340px; }
+      .barra-busqueda-matriz { width: 100%; }
       .select-editorial,
       .input-busqueda {
         width: 100%;
@@ -289,8 +228,6 @@
 </head>
 <body>
   <main class="contenedor-tablero">
-
-   */Encabezado principal */
     <header class="encabezado-tablero">
       <div>
         <div class="marca-eyebrow">Servanda · Analítica de Tránsito y Defensa Vial</div>
@@ -299,15 +236,12 @@
           Datos Abiertos · Distribución territorial, estado de cobro y capital viable de defensa
         </p>
       </div>
-
       <div style="display: flex; align-items: center; gap: 12px;">
         <button id="btn-reset-transito" class="btn-limpiar">✕ Ver toda Antioquia</button>
       </div>
     </header>
 
     <section class="layout-transito">
-
-      */Columna izquierda: */
       <aside class="columna-mapa">
         <article class="tarjeta-bento">
           <div class="cabecera-mapa-marca">
@@ -339,10 +273,7 @@
         </article>
       </aside>
 
-      */ KPIs y dona */
       <div class="columna-analitica">
-
-        */Fila 1 KPIs */
         <div class="grid-kpis-dinero">
           <article class="tarjeta-bento tarjeta-kpi-dinero">
             <span class="kpi-dinero-label">Capital Total en Cartera</span>
@@ -357,7 +288,6 @@
           </article>
         </div>
 
-        */Fila 2: Dona  */
         <div class="grid-dona-ficha">
           <article class="tarjeta-bento">
             <div class="tarjeta-header">
@@ -404,7 +334,6 @@
           </article>
         </div>
 
-        */Matriz de detalle */
         <article class="tarjeta-bento">
           <div class="tarjeta-header">
             <div>
@@ -435,10 +364,8 @@
             </table>
           </div>
         </article>
-
       </div>
     </section>
-
   </main>
 
   <script src="./tablero-transito.js"></script>
