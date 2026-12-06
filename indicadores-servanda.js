@@ -15,12 +15,12 @@ function parsearGViz(rawText) {
   return JSON.parse(jsonStr);
 }
 
-// 1. Indicador SIC (Media dona desde demandas_consumidor)
+// 1. Indicador SIC 
 async function cargarGraficoSIC() {
   const dom = document.getElementById("grafico-sic-dona");
   if (!dom) return;
 
-  const url = `https://docs.google.com/spreadsheets/d/${SERVANDA_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("demandas_consumidor")}`;
+  const url = `https://docs.google.com/spreadsheets/d/${SERVANDA_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("Demandas_Consumidor")}`;
 
   try {
     const resp = await fetch(url);
@@ -28,6 +28,7 @@ async function cargarGraficoSIC() {
 
     const cols = data.table.cols.map(c => (c.label || c.id || "").trim());
     const idxCierre = cols.findIndex(c => normalizarTexto(c) === "detalle_cierre");
+    const idxTramite = cols.findIndex(c => normalizarTexto(c) === "tipo_tramite");
     if (idxCierre === -1) return;
 
     const rows = data.table.rows || [];
@@ -35,18 +36,42 @@ async function cargarGraficoSIC() {
     let favorables = 0;
 
     rows.forEach(r => {
-      const cell = r.c[idxCierre];
-      const valor = cell ? normalizarTexto(cell.f || cell.v) : "";
-      if (!valor || valor === "detalle_cierre") return;
+      const cellCierre = r.c[idxCierre];
+      const cierre = cellCierre ? normalizarTexto(cellCierre.f || cellCierre.v) : "";
+      if (!cierre || cierre === "detalle_cierre") return;
+
+      const cellTramite = idxTramite !== -1 ? r.c[idxTramite] : null;
+      const tramite = cellTramite ? normalizarTexto(cellTramite.f || cellTramite.v) : "";
 
       total++;
-      if (
-        valor.includes("favorable") ||
-        valor.includes("consumidor") ||
-        valor.includes("demandante") ||
-        valor.includes("accede") ||
-        valor.includes("sentencia")
-      ) {
+
+      const esNoFavorable =
+        cierre.includes("niega") ||
+        cierre.includes("negad") ||
+        cierre.includes("desist") ||
+        cierre.includes("inasistencia") ||
+        cierre.includes("archiv") ||
+        cierre.includes("rechaz") ||
+        cierre.includes("inadmi") ||
+        cierre.includes("desestima") ||
+        cierre.includes("absolv") ||
+        cierre.includes("perencion") ||
+        cierre.includes("falta de competencia");
+
+      const esFavorable =
+        !esNoFavorable &&
+        (
+          cierre.includes("concilia") ||
+          cierre.includes("concede") ||
+          cierre.includes("accede") ||
+          cierre.includes("favor") ||
+          cierre.includes("prospera") ||
+          cierre.includes("ordena") ||
+          cierre.includes("declara") ||
+          tramite.includes("conciliacion")
+        );
+
+      if (esFavorable) {
         favorables++;
       }
     });
@@ -59,8 +84,8 @@ async function cargarGraficoSIC() {
 
     document.getElementById("sic-pct-exito").textContent = `${pctFavor}%`;
     document.getElementById("sic-total-demandas").textContent = total.toLocaleString("es-CO");
-    document.getElementById("sic-leg-favor").textContent = `${pctFavor}% Decisiones favorables (Consumidor)`;
-    document.getElementById("sic-leg-contra").textContent = `${pctOtras}% Otras decisiones / Desestimadas`;
+    document.getElementById("sic-leg-favor").textContent = `${pctFavor}% Decisiones favorables / Acuerdos`;
+    document.getElementById("sic-leg-contra").textContent = `${pctOtras}% Otras decisiones / Sin defensa`;
 
     sicChartInstance = echarts.init(dom);
     sicChartInstance.setOption({
@@ -69,8 +94,8 @@ async function cargarGraficoSIC() {
       tooltip: { show: false },
       series: [{
         type: "pie",
-        radius: ["66%", "94%"],
-        center: ["50%", "88%"],
+        radius: ["68%", "95%"],
+        center: ["50%", "84%"],
         startAngle: 180,
         endAngle: 360,
         silent: true,
@@ -88,24 +113,24 @@ async function cargarGraficoSIC() {
       if (sicChartInstance) sicChartInstance.resize();
     });
   } catch (err) {
-    console.error("Error cargando demandas_consumidor:", err);
+    console.error("Error cargando Demandas_Consumidor:", err);
   }
 }
 
-// 2. Indicador Mascotas (SVG perro y gato desde mascotas_colombia)
+// 2. Indicador Mascotas 
 async function cargarGraficoMascotas() {
-  const rect = document.getElementById("pet-fill-rect");
-  if (!rect) return;
+  const grid = document.getElementById("pet-paws-grid");
+  if (!grid) return;
 
-  const url = `https://docs.google.com/spreadsheets/d/${SERVANDA_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("mascotas_colombia")}`;
+  const url = `https://docs.google.com/spreadsheets/d/${SERVANDA_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("Mascotas_Colombia")}`;
 
   try {
     const resp = await fetch(url);
     const data = parsearGViz(await resp.text());
 
     const cols = data.table.cols.map(c => (c.label || c.id || "").trim());
-    let idxPct = cols.findIndex(c => normalizarTexto(c).includes("porcentaje"));
-    if (idxPct === -1) idxPct = cols.length - 1;
+    const idxPct = cols.findIndex(c => normalizarTexto(c) === "porcentaje_hogares");
+    if (idxPct === -1) return;
 
     const rows = data.table.rows || [];
     let valorCrudo = null;
@@ -119,26 +144,17 @@ async function cargarGraficoMascotas() {
 
     if (valorCrudo === null) return;
 
-    let porcentaje = parseFloat(String(valorCrudo).replace("%", "").replace(",", "."));
-    if (porcentaje > 0 && porcentaje <= 1) {
-      porcentaje = Math.round(porcentaje * 100);
-    } else {
-      porcentaje = Math.round(porcentaje);
-    }
-
-    porcentaje = Math.max(0, Math.min(100, porcentaje));
+    const porcentaje = Math.max(0, Math.min(100, Math.round(parseFloat(valorCrudo))));
+    const huellasActivas = Math.round(porcentaje / 10);
 
     document.getElementById("pet-pct-numero").textContent = `${porcentaje}%`;
 
-    const baseY = 156;
-    const alturaTotalSilueta = 132;
-    const alturaRelleno = (porcentaje / 100) * alturaTotalSilueta;
-    const nuevaY = baseY - alturaRelleno;
-
-    rect.setAttribute("y", nuevaY.toFixed(1));
-    rect.setAttribute("height", alturaRelleno.toFixed(1));
+    const items = grid.querySelectorAll(".paw-item");
+    items.forEach((item, idx) => {
+      item.classList.toggle("activa", idx < huellasActivas);
+    });
   } catch (err) {
-    console.error("Error cargando mascotas_colombia:", err);
+    console.error("Error cargando Mascotas_Colombia:", err);
   }
 }
 

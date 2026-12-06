@@ -27,11 +27,10 @@
   margin: 0 0 0.75rem;
 }
 
-/* --- Gráfico Media Dona  --- */
 .sic-gauge-wrapper {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: 215px;
 }
 
 .sic-gauge-canvas {
@@ -42,33 +41,34 @@
 .sic-gauge-center {
   position: absolute;
   left: 50%;
-  bottom: 16px;
+  bottom: 34px;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   pointer-events: none;
+  width: 75%;
 }
 
 .sic-pct-number,
 .pet-pct-number {
   font-family: 'Lora', serif;
-  font-size: 2.9rem;
+  font-size: 2.75rem;
   font-weight: 700;
   line-height: 1;
   color: var(--vinotinto, #7A1C2E);
 }
 
 .sic-pct-label {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: #3E4C59;
-  margin-top: 0.3rem;
+  margin-top: 0.35rem;
 }
 
 .sic-total-line {
   font-size: 1rem;
-  margin: 0.5rem 0 0.9rem;
+  margin: 0.25rem 0 0.9rem;
 }
 
 .sic-legend {
@@ -99,16 +99,32 @@
 .dot-vinotinto { background-color: var(--vinotinto, #7A1C2E); }
 .dot-pizarra { background-color: var(--azul-pizarra, #2C3E50); }
 
-/* --- Gráfico  Mascotas --- */
-.pet-svg-wrapper {
-  max-width: 240px;
-  margin: 0 auto;
+/* --- Cuadrícula editorial de 10 huellas --- */
+.pet-paws-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.85rem;
+  max-width: 290px;
+  margin: 1.1rem auto 1.25rem;
 }
 
-.pet-svg-canvas {
+.paw-item {
   width: 100%;
-  height: auto;
-  display: block;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paw-item svg {
+  width: 38px;
+  height: 38px;
+  fill: #DCE0E5;
+  transition: fill 0.4s ease, transform 0.3s ease;
+}
+
+.paw-item.activa svg {
+  fill: var(--vinotinto, #7A1C2E);
 }
 
 .pet-pct-number {
