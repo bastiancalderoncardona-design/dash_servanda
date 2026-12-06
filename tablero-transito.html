@@ -201,27 +201,28 @@
       cursor: pointer;
       background-color: #FFFFFF;
     }
-    @media (max-width: 1024px) {
-      .columna-mapa,
+   @media (max-width: 1024px) {
       .columna-analitica {
+        display: contents;
+      }
+      .grid-kpis-dinero {
         grid-column: span 12;
+        order: 1;
       }
-      .columna-analitica { order: 1; }
-      .columna-mapa { order: 2; }
-      .lienzo-mapa-antioquia { height: 400px; }
-    }
-    @media (max-width: 640px) {
-      .grid-kpis-dinero,
+      .columna-mapa {
+        grid-column: span 12;
+        order: 2;
+      }
       .grid-dona-ficha {
-        grid-template-columns: 1fr;
+        grid-column: span 12;
+        order: 3;
       }
-      .kpi-dinero-cifra { font-size: 1.42rem; }
-      .lienzo-mapa-antioquia { height: 340px; }
-      .barra-busqueda-matriz { width: 100%; }
-      .select-editorial,
-      .input-busqueda {
-        width: 100%;
-        min-width: 0;
+      .columna-analitica > .tarjeta-bento {
+        grid-column: span 12;
+        order: 4;
+      }
+      .lienzo-mapa-antioquia {
+        height: 380px;
       }
     }
   </style>
