@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pruebas Gráficos | Servanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="indicadores-servanda.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body style="background:#EFEFED; padding:2rem 1rem; margin:0;">
+
+  <div style="display:grid; gap:2rem; max-width:540px; margin:0 auto;">
+
+    <!-- Gráfico  Demandas Consumidor  -->
+    <div class="servanda-sic-widget">
+      <h3 class="sic-widget-title">Demandas ante la SIC</h3>
+      <p class="sic-widget-subtitle">Análisis de fallos y tasa de éxito en protección al consumidor</p>
+      <div class="sic-gauge-wrapper">
+        <div id="grafico-sic-dona" class="sic-gauge-canvas"></div>
+        <div class="sic-gauge-center">
+          <span id="sic-pct-exito" class="sic-pct-number">--%</span>
+          <span class="sic-pct-label">de éxito para el consumidor</span>
+        </div>
+      </div>
+      <p class="sic-total-line"><strong id="sic-total-demandas">---</strong> demandas analizadas ante la SIC</p>
+      <ul class="sic-legend">
+        <li><span class="dot dot-vinotinto"></span><span id="sic-leg-favor">Decisiones favorables (Consumidor)</span></li>
+        <li><span class="dot dot-pizarra"></span><span id="sic-leg-contra">Otras decisiones / Desestimadas</span></li>
+      </ul>
+    </div>
+
+    <!-- Gráfico  Mascotas Colombia -->
+    <div class="servanda-pet-widget">
+      <h3 class="pet-widget-title">Convivencia con animales de compañía</h3>
+      <p class="pet-widget-subtitle">Presencia conjunta de perros y gatos en hogares colombianos</p>
+      <div class="pet-svg-wrapper">
+        <svg viewBox="0 0 260 180" class="pet-svg-canvas" role="img" aria-label="Silueta conjunta de perro y gato">
+          <defs>
+            <clipPath id="clip-perro-gato">
+              <path d="M98,28 C92,22 83,24 80,31 L73,27 C69,25 66,30 69,34 L73,40 C68,45 67,53 71,59 C63,70 59,86 58,108 L54,146 C53,152 58,156 64,156 L76,156 L79,124 L84,156 L112,156 C118,156 122,151 121,145 L116,102 C115,84 109,69 102,59 C106,52 106,41 98,28 Z" />
+              <path d="M174,58 L169,44 C168,41 164,42 163,45 L160,54 C156,53 152,53 148,54 L145,45 C144,42 140,41 139,44 L134,58 C128,64 128,74 134,80 C128,91 126,106 127,126 L128,148 C128,153 132,156 137,156 L171,156 C176,156 180,153 180,148 L181,134 C191,132 199,123 199,111 C199,103 194,97 189,97 C186,97 184,100 186,103 C189,106 190,111 188,116 C186,120 183,122 180,123 C179,105 176,91 171,80 C178,74 179,64 174,58 Z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#clip-perro-gato)">
+            <rect x="0" y="0" width="260" height="180" fill="#E6E8EB" />
+            <rect id="pet-fill-rect" x="0" y="156" width="260" height="0" fill="#7A1C2E" style="transition: y 0.8s ease, height 0.8s ease;" />
+          </g>
+          <g fill="none" stroke="#2C3E50" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M98,28 C92,22 83,24 80,31 L73,27 C69,25 66,30 69,34 L73,40 C68,45 67,53 71,59 C63,70 59,86 58,108 L54,146 C53,152 58,156 64,156 L76,156 L79,124 L84,156 L112,156 C118,156 122,151 121,145 L116,102 C115,84 109,69 102,59 C106,52 106,41 98,28 Z" />
+            <path d="M174,58 L169,44 C168,41 164,42 163,45 L160,54 C156,53 152,53 148,54 L145,45 C144,42 140,41 139,44 L134,58 C128,64 128,74 134,80 C128,91 126,106 127,126 L128,148 C128,153 132,156 137,156 L171,156 C176,156 180,153 180,148 L181,134 C191,132 199,123 199,111 C199,103 194,97 189,97 C186,97 184,100 186,103 C189,106 190,111 188,116 C186,120 183,122 180,123 C179,105 176,91 171,80 C178,74 179,64 174,58 Z" />
+          </g>
+        </svg>
+      </div>
+      <span id="pet-pct-numero" class="pet-pct-number">--%</span>
+      <p class="pet-pct-desc">de los hogares en Colombia conviven con perros o gatos</p>
+      <span class="pet-source-note">Fuente: Pet Food Institute · Actualización automática</span>
+    </div>
+
+  </div>
+
+  <script src="indicadores-servanda.js"></script>
+</body>
+</html>

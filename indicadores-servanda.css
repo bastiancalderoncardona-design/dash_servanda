@@ -1,0 +1,129 @@
+.servanda-sic-widget,
+.servanda-pet-widget {
+  background: var(--gris-perla, #F7F7F5);
+  border: 1px solid rgba(44, 62, 80, 0.14);
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--azul-pizarra, #2C3E50);
+}
+
+.sic-widget-title,
+.pet-widget-title {
+  font-family: 'Lora', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  color: #1E293B;
+}
+
+.sic-widget-subtitle,
+.pet-widget-subtitle {
+  font-size: 0.88rem;
+  color: #52606D;
+  margin: 0 0 0.75rem;
+}
+
+/* --- Gráfico Media Dona  --- */
+.sic-gauge-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.sic-gauge-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.sic-gauge-center {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.sic-pct-number,
+.pet-pct-number {
+  font-family: 'Lora', serif;
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vinotinto, #7A1C2E);
+}
+
+.sic-pct-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #3E4C59;
+  margin-top: 0.3rem;
+}
+
+.sic-total-line {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.sic-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #3E4C59;
+}
+
+.sic-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-vinotinto { background-color: var(--vinotinto, #7A1C2E); }
+.dot-pizarra { background-color: var(--azul-pizarra, #2C3E50); }
+
+/* --- Gráfico  Mascotas --- */
+.pet-svg-wrapper {
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.pet-svg-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pet-pct-number {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.pet-pct-desc {
+  font-size: 0.96rem;
+  font-weight: 500;
+  margin: 0.35rem 0 0.5rem;
+}
+
+.pet-source-note {
+  display: block;
+  font-size: 0.76rem;
+  color: #616E7C;
+}
