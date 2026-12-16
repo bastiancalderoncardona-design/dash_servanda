@@ -687,7 +687,13 @@ body {
   .header-inner {
     padding: 14px 20px;
   }
+.logo-img {
+    display: none;
+  }
 
+  .brand-name {
+    font-size: 1.18rem;
+  }
   .menu-toggle {
     display: flex;
   }
