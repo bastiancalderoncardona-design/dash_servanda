@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- encabezado -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-container">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="Servanda" class="logo-img" />
+          <div class="logo-text">
+            <span class="brand-name">SERVANDA</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="nosotros.html">Quiénes somos</a>
+        <a href="tutelas.html">Acción de Tutela</a>
+        <a href="transito.html">Frente a la Administración</a>
+        <a href="vida-comun.html">Derecho en la Vida Común</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Carrusel principal -->
+    <section class="main-carousel-section">
+      <div class="carousel-container">
+        <div class="carousel-track" id="mainTrack">
+
+          <!-- Análisis empírico -->
+          <article class="main-slide active" style="background-image: linear-gradient(90deg, rgba(17, 24, 39, 0.86) 0%, rgba(17, 24, 39, 0.58) 52%, rgba(17, 24, 39, 0.25) 100%), url('img/hero-1-escritorio.jpeg'); background-position: 68% center;">
+            <div class="slide-scrim"></div>
+            <div class="slide-content">
+              <span class="slide-category">ANÁLISIS EMPÍRICO</span>
+              <h2>Datos antes que intuición</h2>
+              <p>Estudiamos decisiones judiciales reales, tiempos de respuesta y tendencias jurisprudenciales en Colombia para evaluar cada situación con rigor antes de trazar un camino.</p>
+              <a href="articulo-dato.html" class="slide-link">Leer más →</a>
+            </div>
+          </article>
+
+          <!-- Relaciones laborales  -->
+          <article class="main-slide" style="background-image: url('img/hero-2-willys.jpg');">
+            <div class="slide-scrim"></div>
+            <div class="slide-content">
+              <span class="slide-category">RELACIONES LABORALES</span>
+              <h2>Cuando la norma se aleja de la realidad del trabajo</h2>
+              <p>El ordenamiento laboral está lleno de exigencias técnicas que a menudo desconectan de cómo opera un negocio o se sostiene un empleo. Analizamos ese terreno gris para dar claridad tanto a quien emprende como a quien trabaja.</p>
+              <a href="articulo-laboral.html" class="slide-link">Leer más →</a>
+            </div>
+          </article>
+
+          <!-- Función social y convivencia -->
+          <article class="main-slide" style="background-image: url('img/hero-3-orquideorama.jpg');">
+            <div class="slide-scrim"></div>
+            <div class="slide-content">
+              <span class="slide-category">FUNCIÓN SOCIAL DEL DERECHO</span>
+              <h2>La ley como pacto de convivencia</h2>
+              <p>Entendida desde la teoría jurídica y psicológica, la norma no es un garrote burocrático, sino el acuerdo mínimo que permite vivir en sociedad sin atropellos.</p>
+              <a href="articulo-convivencia.html" class="slide-link">Leer más →</a>
+            </div>
+          </article>
+
+          <!--  Filosofía  -->
+          <article class="main-slide" style="background-image: url('img/hero-4-sendero.jpg');">
+            <div class="slide-scrim"></div>
+            <div class="slide-content">
+              <span class="slide-category">NUESTRA FILOSOFÍA</span>
+              <h2>Abrir camino con criterio</h2>
+              <p>Cuando el paso parece cerrado, convertimos el estudio jurídico y los datos en la herramienta precisa para avanzar con orden y claridad.</p>
+              <a href="articulo-filosofia.html" class="slide-link">Leer más →</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Controles externos -->
+        <div class="carousel-nav-bar">
+          <button class="carousel-pause" id="pauseBtn" aria-label="Pausar carrusel">
+            <svg viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="4" width="4" height="16"/><rect x="15" y="4" width="4" height="16"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots">
+            <button class="dot active" data-index="0" aria-label="Diapositiva 1"></button>
+            <button class="dot" data-index="1" aria-label="Diapositiva 2"></button>
+            <button class="dot" data-index="2" aria-label="Diapositiva 3"></button>
+            <button class="dot" data-index="3" aria-label="Diapositiva 4"></button>
+          </div>
+        </div>
+
+        <!-- Texto móvil  -->
+        <div class="mobile-slide-caption" id="mobileSlideCaption"></div>
+      </div>
+    </section>
+
+    <!-- Segundo Carrusel -->
+    <section class="services-carousel-section">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title">Áreas y servicios</h2>
+          <div class="carousel-arrows">
+            <button class="arrow-btn" id="prevService" aria-label="Anterior">←</button>
+            <button class="arrow-btn" id="nextService" aria-label="Siguiente">→</button>
+          </div>
+        </div>
+
+        <div class="vertical-carousel-wrapper" id="verticalWrapper">
+          <div class="vertical-carousel-track">
+
+            <!--  Quiénes somos -->
+            <a href="nosotros.html" class="vertical-card">
+              <img src="img/serv-1-biblioteca.jpeg" alt="Biblioteca jurídica" class="pos-biblioteca" />
+              <div class="card-body">
+                <span class="card-kicker">01 · FIRMA Y ENFOQUE</span>
+                <h3>Quiénes somos</h3>
+                <span class="card-action-link">Conocer →</span>
+              </div>
+            </a>
+
+            <!--  Acción de Tutela -->
+            <a href="tutelas.html" class="vertical-card">
+              <img src="img/serv-2-palacio.jpg" alt="Antiguo Palacio Nacional" class="pos-palacio" />
+              <div class="card-body">
+                <span class="card-kicker">02 · DERECHOS FUNDAMENTALES</span>
+                <h3>Acción de Tutela</h3>
+                <p>: Herramientas constitucionales para cuando un derecho fundamental requiera protección inmediata.</p>
+                <span class="card-action-link">Explorar →</span>
+              </div>
+            </a>
+
+            <!--  Vía gubernativa  -->
+            <a href="transito.html" class="vertical-card">
+              <img src="img/serv-3-metro.jpg" alt="Transporte público en Colombia" class="pos-metro" />
+              <div class="card-body">
+                <span class="card-kicker">03 · DERECHO PARA TODOS</span>
+                <h3>Frente a la Administración</h3>
+                <p>: Documentos técnicos para responder ante entidades públicas, actuaciones administrativas en Colombia.</p>
+                <span class="card-action-link">Explorar →</span>
+              </div>
+            </a>
+
+            <!--  Derecho en la Vida  -->
+            <a href="vida-comun.html" class="vertical-card">
+              <img src="img/serv-4-pueblito.jpg" alt="Pueblito Paisa" class="pos-pueblito" />
+              <div class="card-body">
+                <span class="card-kicker">04 · COTIDIANIDAD Y DOCUMENTOS</span>
+                <h3>Derecho en la Vida Común</h3>
+                <p>: Escritos, documentos y acuerdos para resolver situaciones reales del día a día con orden y sustento.</p>
+                <span class="card-action-link">Explorar →</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque Editorial -->
+    <section class="editorial-dashboard-section">
+      <div class="container">
+        <div class="editorial-split">
+          <div class="editorial-left">
+            <span class="section-kicker">QUIÉNES SOMOS</span>
+            <h2>Derecho público, laboral y disciplinario con respaldo en datos</h2>
+          </div>
+          <div class="editorial-right">
+            <p>
+              Somos una firma fundada en Medellín con alcance en toda Colombia, dedicada a integrar el derecho público, laboral y disciplinario con la psicología y la analítica de datos aplicada a la vida cotidiana del ciudadano.
+            </p>
+            <p>
+              Estudiamos la jurisprudencia y el comportamiento real de las decisiones judiciales y administrativas en el país para estructurar documentos claros, rigurosos y adaptados a cada situación particular.
+            </p>
+          </div>
+        </div>
+
+        <div class="dashboard-container">
+          <div class="dashboard-header">
+            <div>
+              <span class="section-kicker">DATOS Y JURISPRUDENCIA </span>
+              <h3>Lectura empírica de decisiones judiciales en Colombia</h3>
+            </div>
+            <p class="dash-meta">Visualización interactiva alimentada con sentencias laborales reales</p>
+          </div>
+          <div class="dash-frame-wrapper">
+            <iframe src="tablero-laboral.html" title="Datos y Jurisprudencia Laboral Servanda" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">SERVANDA</span>
+      </div>
+      <div class="footer-info">
+        <p>Medellín, Colombia · Alcance nacional</p>
+        <p class="footer-disclaimer">El contenido y las visualizaciones publicadas tienen carácter informativo y metodológico. Cada situación jurídica requiere valoración individual.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
