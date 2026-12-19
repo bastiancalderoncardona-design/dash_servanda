@@ -19,7 +19,6 @@ const estado = {
   datosCompletos: [],
   pestanaActiva: 'panorama',
 
-
   panoramaSector: 'TODOS',
   panoramaParte: null,
   panoramaTema: null,
@@ -31,6 +30,7 @@ const estado = {
   publicoBusqueda: ''
 };
 const graficas = {};
+
 function obtenerUrlCsv(nombrePestana) {
   return `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(nombrePestana)}`;
 }
@@ -99,6 +99,7 @@ function procesarNivelesTema(temaCrudo) {
     niveles: niveles.length ? niveles : ['Sin clasificar']
   };
 }
+
 function limpiarMedioDefensa(claseProceso) {
   if (!claseProceso) return 'Medio de control ordinario';
   const sinLey = claseProceso.replace(/^LEY\s+\d+\s+/i, '').trim();
@@ -163,6 +164,7 @@ function transformarDatosEnMemoria(filasPrivado, filasPublico) {
 
   return [...listaPrivado, ...listaPublico].sort((a, b) => b.timestamp - a.timestamp);
 }
+
 function copiarAlPortapapeles(texto, boton) {
   navigator.clipboard.writeText(texto).then(() => {
     const textoOriginal = boton.textContent;
@@ -217,6 +219,7 @@ function abrirModalDetalle(item) {
 
   document.getElementById('modal-detalle').classList.add('abierto');
 }
+
 function actualizarPanorama() {
   const filtrados = estado.datosCompletos.filter(d => {
     const okSector = estado.panoramaSector === 'TODOS' || d.sector === estado.panoramaSector;
@@ -247,7 +250,8 @@ function actualizarPanorama() {
   document.getElementById('kpi-tema-top').textContent = topRazon ? topRazon[0] : 'Sin datos';
   document.getElementById('kpi-sub-tema').textContent = topRazon ? `${topRazon[1]} providencias` : '—';
 
-  // Dona
+  // Dona (responsiva para móvil y escritorio)
+  const esMovil = window.innerWidth <= 768;
   const catsDona = [
     { nombre: 'Trabajador / Servidor', color: CONFIG.colores.vinotinto },
     { nombre: 'Empleador / Entidad / Fondo', color: CONFIG.colores.pizarra },
@@ -257,13 +261,22 @@ function actualizarPanorama() {
   graficas.dona.setOption({
     textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
     tooltip: { trigger: 'item', formatter: '{b}: <strong>{c}</strong> ({d}%)' },
-    legend: { bottom: 0, icon: 'circle', textStyle: { fontSize: 12 } },
+    legend: { bottom: 0, icon: 'circle', textStyle: { fontSize: esMovil ? 11 : 12 } },
     series: [{
       type: 'pie',
-      radius: ['52%', '76%'],
+      radius: esMovil ? ['44%', '66%'] : ['52%', '76%'],
       center: ['50%', '44%'],
       itemStyle: { borderRadius: 6, borderColor: '#FFFFFF', borderWidth: 3 },
-      label: { show: true, formatter: '{d}%', fontWeight: 'bold' },
+      label: {
+        show: true,
+        formatter: '{d}%',
+        fontWeight: 'bold',
+        fontSize: esMovil ? 11 : 12
+      },
+      labelLine: {
+        length: esMovil ? 6 : 14,
+        length2: esMovil ? 6 : 12
+      },
       data: catsDona.map(c => ({
         name: c.nombre,
         value: filtrados.filter(d => d.parteHomologada === c.nombre).length,
@@ -313,7 +326,8 @@ function actualizarPanorama() {
       data: treeData
     }]
   });
-// Renderizar píldoras táctiles para móvil
+
+  // Renderizar píldoras táctiles para móvil
   const contenedorChips = document.getElementById('chips-temas-movil');
   if (contenedorChips) {
     contenedorChips.innerHTML = treeData.map(item => `
@@ -331,6 +345,7 @@ function actualizarPanorama() {
       });
     });
   }
+
   const meses = Array.from(new Set(filtrados.map(d => d.claveMes).filter(m => m !== 'Sin fecha'))).sort();
   graficas.marea.setOption({
     textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
@@ -364,6 +379,7 @@ function actualizarPanorama() {
   const hayFiltro = Boolean(estado.panoramaParte || estado.panoramaTema);
   document.getElementById('btn-reset-panorama').classList.toggle('visible', hayFiltro);
 }
+
 function actualizarVistaSector(tipoSector) {
   const esPrivado = tipoSector === 'Sector Privado';
   const prefijo = esPrivado ? 'priv' : 'pub';
@@ -378,6 +394,7 @@ function actualizarVistaSector(tipoSector) {
       d.medioDefensa.toLowerCase().includes(textoBusqueda);
     return okTema && okTexto;
   });
+
   const nTrab = filtrados.filter(d => d.parteHomologada === 'Trabajador / Servidor').length;
   const nEmp = filtrados.filter(d => d.parteHomologada === 'Empleador / Entidad / Fondo').length;
   const nMixto = filtrados.filter(d => d.parteHomologada === 'Mixto / No aplica').length;
@@ -389,6 +406,7 @@ function actualizarVistaSector(tipoSector) {
   document.getElementById(`${prefijo}-num-trabajador`).textContent = nTrab;
   document.getElementById(`${prefijo}-num-empleador`).textContent = nEmp;
   document.getElementById(`${prefijo}-num-mixto`).textContent = nMixto;
+
   const conteoCriterios = {};
   filtrados.forEach(d => {
     conteoCriterios[d.razonClave] = (conteoCriterios[d.razonClave] || 0) + 1;
@@ -397,6 +415,7 @@ function actualizarVistaSector(tipoSector) {
   document.getElementById(`${prefijo}-decision-principal`).textContent = topCriterio
     ? `${topCriterio[0]} (${topCriterio[1]} fallos)`
     : 'Sin registros con el filtro actual';
+
   const chartGauge = esPrivado ? graficas.gaugePrivado : graficas.gaugePublico;
   chartGauge.setOption({
     textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
@@ -454,6 +473,7 @@ function actualizarVistaSector(tipoSector) {
       }]
     }]
   });
+
   const conteoTemasSector = {};
   baseSector.forEach(d => {
     conteoTemasSector[d.razonClave] = (conteoTemasSector[d.razonClave] || 0) + 1;
@@ -462,32 +482,87 @@ function actualizarVistaSector(tipoSector) {
     .sort((a, b) => a[1] - b[1])
     .slice(-8);
 
+  const esMovilBarras = window.innerWidth <= 768;
   const chartBarras = esPrivado ? graficas.barrasPrivado : graficas.barrasPublico;
-  chartBarras.setOption({
-    textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    grid: { left: '3%', right: '8%', top: '4%', bottom: '4%', containLabel: true },
-    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#F1F5F9' } } },
-    yAxis: {
-      type: 'category',
-      data: topBarras.map(t => t[0]),
-      axisLabel: { width: 175, overflow: 'truncate', color: '#1E293B', fontSize: 11 }
-    },
-    series: [{
-      type: 'bar',
-      data: topBarras.map(([nombre, cant]) => ({
-        value: cant,
-        itemStyle: {
-          borderRadius: [0, 6, 6, 0],
-          color: temaFiltro === nombre
-            ? CONFIG.colores.vinotinto
-            : (esPrivado ? CONFIG.colores.vinotinto : CONFIG.colores.pizarra),
-          opacity: !temaFiltro || temaFiltro === nombre ? 1 : 0.35
+
+  if (esMovilBarras) {
+    // Vista móvil: título completo arriba de cada barra y barras a todo lo ancho
+    chartBarras.setOption({
+      textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: 4, right: 34, top: 8, bottom: 8, containLabel: false },
+      xAxis: { type: 'value', show: false },
+      yAxis: [
+        {
+          type: 'category',
+          data: topBarras.map(t => t[0]),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            inside: true,
+            align: 'left',
+            verticalAlign: 'bottom',
+            padding: [0, 0, 14, 0],
+            width: Math.max(window.innerWidth - 110, 200),
+            overflow: 'truncate',
+            color: '#1E293B',
+            fontSize: 11,
+            fontWeight: 600
+          }
         }
-      })),
-      label: { show: true, position: 'right', fontWeight: 700, color: '#1E293B' }
-    }]
-  });
+      ],
+      series: [{
+        type: 'bar',
+        barWidth: 12,
+        barCategoryGap: '52%',
+        data: topBarras.map(([nombre, cant]) => ({
+          value: cant,
+          itemStyle: {
+            borderRadius: [0, 4, 4, 0],
+            color: temaFiltro === nombre
+              ? CONFIG.colores.vinotinto
+              : (esPrivado ? CONFIG.colores.vinotinto : CONFIG.colores.pizarra),
+            opacity: !temaFiltro || temaFiltro === nombre ? 1 : 0.35
+          }
+        })),
+        label: {
+          show: true,
+          position: 'right',
+          fontWeight: 700,
+          fontSize: 11,
+          color: '#1E293B'
+        }
+      }]
+    }, true);
+  } else {
+    // Vista escritorio: idéntica a la original
+    chartBarras.setOption({
+      textStyle: { fontFamily: 'Plus Jakarta Sans, sans-serif' },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: '3%', right: '8%', top: '4%', bottom: '4%', containLabel: true },
+      xAxis: { type: 'value', splitLine: { lineStyle: { color: '#F1F5F9' } } },
+      yAxis: {
+        type: 'category',
+        data: topBarras.map(t => t[0]),
+        axisLabel: { width: 175, overflow: 'truncate', color: '#1E293B', fontSize: 11 }
+      },
+      series: [{
+        type: 'bar',
+        data: topBarras.map(([nombre, cant]) => ({
+          value: cant,
+          itemStyle: {
+            borderRadius: [0, 6, 6, 0],
+            color: temaFiltro === nombre
+              ? CONFIG.colores.vinotinto
+              : (esPrivado ? CONFIG.colores.vinotinto : CONFIG.colores.pizarra),
+            opacity: !temaFiltro || temaFiltro === nombre ? 1 : 0.35
+          }
+        })),
+        label: { show: true, position: 'right', fontWeight: 700, color: '#1E293B' }
+      }]
+    }, true);
+  }
+
   const tbody = document.getElementById(`tabla-${esPrivado ? 'privado' : 'publico'}`);
   tbody.innerHTML = '';
 
@@ -501,9 +576,7 @@ function actualizarVistaSector(tipoSector) {
         ? 'pill-empleador'
         : 'pill-mixto';
 
-    const etiquetaFallo = esPrivado
-      ? item.parteOriginal
-      : item.parteOriginal;
+    const etiquetaFallo = item.parteOriginal;
 
     tr.innerHTML = `
       <td>
@@ -531,6 +604,7 @@ function actualizarVistaSector(tipoSector) {
   document.getElementById(`btn-reset-${esPrivado ? 'privado' : 'publico'}`)
     .classList.toggle('visible', Boolean(temaFiltro));
 }
+
 function inicializarEventos() {
   // Cambio de pestañas
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -547,6 +621,7 @@ function inicializarEventos() {
       Object.values(graficas).forEach(g => g.resize());
     });
   });
+
   document.querySelectorAll('.btn-filtro').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('activo'));
@@ -613,6 +688,7 @@ function inicializarEventos() {
     Object.values(graficas).forEach(g => g.resize());
   });
 }
+
 async function iniciarObservatorio() {
   graficas.dona = echarts.init(document.getElementById('grafica-dona'));
   graficas.treemap = echarts.init(document.getElementById('grafica-treemap'));
