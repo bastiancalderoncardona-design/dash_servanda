@@ -661,3 +661,23 @@ tbody tr.fila-interactiva:hover {
 .nota-editorial-tarjeta p {
   margin: 0;
 }
+
+.btn-volver-tablero {
+  background: transparent;
+  border: 1px solid #D1D5DB;
+  color: #2C3E50;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.btn-volver-tablero:hover {
+  border-color: #7A1C2E;
+  color: #7A1C2E;
+  background-color: #ffffff;
+}

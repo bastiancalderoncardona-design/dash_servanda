@@ -16,6 +16,9 @@
 </head>
 <body>
   <main class="contenedor-tablero">
+<button type="button" id="btn-volver-tablero" class="btn-volver-tablero" style="display: none;" onclick="volverAtras()">
+      ← Volver
+    </button>
 
     <!-- Navegación  -->
     <nav class="barra-pestanas" aria-label="Vistas del observatorio">
@@ -311,5 +314,19 @@
 
   <!-- Lógica de datos y gráficas -->
   <script src="./tablero-laboral.js"></script>
+  <script>
+    if (window.self === window.top) {
+      const btnVolver = document.getElementById('btn-volver-tablero');
+      if (btnVolver) btnVolver.style.display = 'inline-block';
+    }
+
+    function volverAtras() {
+      if (document.referrer && document.referrer.includes(window.location.hostname)) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
 </body>
 </html>
