@@ -232,7 +232,7 @@
     <header class="encabezado-tablero">
       <div>
         <div class="marca-eyebrow">Servanda · Analítica de Tránsito y Defensa Vial</div>
-        <h1 class="titulo-editorial">Fotomultas y Cartera Prescriptible en Antioquia</h1>
+        <h1 class="titulo-editorial">Fotomultas en Antioquia</h1>
         <p class="subtitulo-editorial">
           Datos Abiertos · Distribución territorial, estado de cobro y capital viable de defensa
         </p>
@@ -268,7 +268,7 @@
           <div id="mapa-antioquia-burbujas" class="lienzo-mapa-antioquia"></div>
 
           <div class="controles-mapa-pie">
-            <span>Usa rueda o pellizco para acercar el Valle de Aburrá</span>
+            <span>haz zoom para acercar el Valle de Aburrá</span>
             <button id="btn-centrar-mapa" class="texto-enlace-subtil">Centrar mapa</button>
           </div>
         </article>
@@ -283,7 +283,7 @@
           </article>
 
           <article class="tarjeta-bento tarjeta-kpi-dinero recuperable">
-            <span class="kpi-dinero-label">Dinero Recuperable (Prescripción)</span>
+            <span class="kpi-dinero-label">Dinero Recuperable </span>
             <div class="kpi-dinero-cifra" id="kpi-dinero-recuperable">$0</div>
             <span class="kpi-dinero-detalle" id="kpi-recuperable-detalle">0% del capital analizado</span>
           </article>
@@ -312,11 +312,11 @@
                   <strong id="ficha-registros">0 fotomultas</strong>
                 </div>
                 <div class="fila-dato-ficha">
-                  <span>Viables por prescripción</span>
+                  <span>Viables para recuperación</span>
                   <strong style="color: var(--color-vinotinto);" id="ficha-prescriptibles">0 (0%)</strong>
                 </div>
                 <div class="fila-dato-ficha">
-                  <span>Pendientes no prescritas</span>
+                  <span>Pendientes </span>
                   <strong id="ficha-vigentes">0</strong>
                 </div>
                 <div class="fila-dato-ficha">
@@ -327,9 +327,6 @@
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 0.75rem; color: var(--color-texto-secundario);" id="ficha-nota-pie">
-                Criterio: +1.095 días sin pago
-              </span>
               <button id="btn-ficha-reset" class="texto-enlace-subtil" style="display:none;">Ver toda Antioquia</button>
             </div>
           </article>
@@ -339,7 +336,7 @@
           <div class="tarjeta-header">
             <div>
               <h2 class="tarjeta-titulo">Detalle de Fotomultas</h2>
-              <p class="tarjeta-ayuda">Consulta por municipio, vigencia, fecha o estado de prescripción</p>
+              <p class="tarjeta-ayuda">Consulta por municipio, vigencia, fecha o estado de viabilidad</p>
             </div>
             <div class="barra-busqueda-matriz">
               <select id="select-municipio-matriz" class="input-busqueda select-editorial" aria-label="Filtrar por municipio">
