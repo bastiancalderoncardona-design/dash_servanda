@@ -596,3 +596,68 @@ tbody tr.fila-interactiva:hover {
   pointer-events: none;
   z-index: 1;
 }
+/* Ajuste editorial */
+.kpi-card,
+.tarjeta-kpi,
+.panel,
+.card {
+  border-top: 1px solid #D1D5DB !important;
+  border-right: 1px solid #E5E7EB !important;
+  border-bottom: 1px solid #E5E7EB !important;
+  border-left: 1px solid #E5E7EB !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+/* Línea fina que separa el título del número KPI */
+.kpi-etiqueta,
+.kpi-titulo {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #E5E7EB;
+  letter-spacing: 0.06em;
+}
+
+/* Ajuste editorial bento */
+.tarjeta-bento {
+  box-shadow: none !important;
+  border-radius: 4px !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+.tarjeta-kpi-dinero,
+.tarjeta-kpi-recuperable,
+.tarjeta-kpi {
+  border-top: 1px solid #D1D5DB !important;
+}
+
+/* Línea fina*/
+.kpi-etiqueta,
+.kpi-titulo {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #E5E7EB;
+  letter-spacing: 0.06em;
+}
+/* Nota editorial  */
+.nota-editorial-tarjeta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #E5E7EB;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: #64748B;
+}
+
+.nota-editorial-tarjeta .nota-etiqueta {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2C3E50;
+  margin-bottom: 3px;
+}
+
+.nota-editorial-tarjeta p {
+  margin: 0;
+}

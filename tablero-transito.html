@@ -201,7 +201,7 @@
       cursor: pointer;
       background-color: #FFFFFF;
     }
-   @media (max-width: 1024px) {
+    @media (max-width: 1024px) {
       .columna-analitica {
         display: contents;
       }
@@ -283,7 +283,7 @@
           </article>
 
           <article class="tarjeta-bento tarjeta-kpi-dinero recuperable">
-            <span class="kpi-dinero-label">Dinero Recuperable </span>
+            <span class="kpi-dinero-label">Dinero Recuperable</span>
             <div class="kpi-dinero-cifra" id="kpi-dinero-recuperable">$0</div>
             <span class="kpi-dinero-detalle" id="kpi-recuperable-detalle">0% del capital analizado</span>
           </article>
@@ -316,7 +316,7 @@
                   <strong style="color: var(--color-vinotinto);" id="ficha-prescriptibles">0 (0%)</strong>
                 </div>
                 <div class="fila-dato-ficha">
-                  <span>Pendientes </span>
+                  <span>Pendientes</span>
                   <strong id="ficha-vigentes">0</strong>
                 </div>
                 <div class="fila-dato-ficha">
@@ -326,7 +326,14 @@
               </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="nota-editorial-tarjeta">
+              <span class="nota-etiqueta">CRITERIO DE VIABILIDAD</span>
+              <p>
+                La prescripción en comparendos y cobro coactivo se evalúa conforme a los términos de ley según la fecha de imposición y de notificación del mandamiento de pago.
+              </p>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
               <button id="btn-ficha-reset" class="texto-enlace-subtil" style="display:none;">Ver toda Antioquia</button>
             </div>
           </article>
