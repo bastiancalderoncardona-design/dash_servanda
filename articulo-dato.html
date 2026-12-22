@@ -319,20 +319,25 @@
       }
     }
   </style>
-</head>
-<body>
-  <!-- Header oficial  -->
-  <header class="site-header">
+<header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand">
-        <img src="logo.png" alt="Logo Servanda" />
-        <span>SERVANDA</span>
-      </a>
-      <nav class="main-nav" aria-label="Navegación principal">
-        <a href="nosotros.html">QUIÉNES SOMOS</a>
-        <a href="tutelas.html">ACCIÓN DE TUTELA</a>
-        <a href="transito.html">FRENTE A LA ADMINISTRACIÓN</a>
-        <a href="vida-comun.html">DERECHO EN LA VIDA COMÚN</a>
+      <div class="brand-container">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="Servanda" class="logo-img" />
+          <div class="logo-text">
+            <span class="brand-name">SERVANDA</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="nosotros.html">Quiénes somos</a>
+        <a href="tutelas.html">Acción de Tutela</a>
+        <a href="transito.html">Frente a la Administración</a>
+        <a href="vida-comun.html">Derecho en la Vida Común</a>
       </nav>
     </div>
   </header>
