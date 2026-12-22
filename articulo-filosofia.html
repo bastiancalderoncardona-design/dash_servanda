@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear caminos | Servanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="servanda-theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --vinotinto: #7A1C2E;
+      --azul-pizarra: #2C3E50;
+      --gris-perla: #D1D5DB;
+      --fondo: #F8F9FA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--azul-pizarra);
+      background-color: var(--fondo);
+      margin: 0;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* Portada con la imagen del sendero */
+    .hero-articulo {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 1.5rem 7rem;
+      background-image:
+        linear-gradient(100deg, rgba(24, 34, 46, 0.92) 0%, rgba(44, 62, 80, 0.78) 52%, rgba(122, 28, 46, 0.48) 100%),
+        url('img/hero-4-sendero.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+    }
+    .hero-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .hero-content {
+      max-width: 650px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gris-perla);
+      border-left: 3px solid var(--vinotinto);
+      padding-left: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 1.2rem;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: #E5E7EB;
+      margin: 0;
+      max-width: 580px;
+    }
+
+    /* Hallazgos flotantes */
+    .hallazgos-wrapper {
+      max-width: 1120px;
+      margin: -4.2rem auto 0;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hallazgos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .hallazgo-card {
+      background: #ffffff;
+      border: 1px solid var(--gris-perla);
+      border-top: 4px solid var(--vinotinto);
+      border-radius: 8px;
+      padding: 1.4rem 1.35rem;
+      box-shadow: 0 12px 28px rgba(44, 62, 80, 0.10);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hallazgo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(44, 62, 80, 0.15);
+    }
+    .hallazgo-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vinotinto);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .hallazgo-card h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.2rem;
+      margin: 0 0 0.45rem;
+      color: var(--azul-pizarra);
+    }
+    .hallazgo-card p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: #4B5563;
+      line-height: 1.55;
+    }
+
+    /* Cuerpo editorial */
+    .articulo-body {
+      max-width: 780px;
+      margin: 3.5rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .articulo-body h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.65rem;
+      color: var(--azul-pizarra);
+      margin: 2.5rem 0 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--gris-perla);
+    }
+    .articulo-body p {
+      font-size: 1.03rem;
+      color: #374151;
+      margin: 0 0 1.25rem;
+    }
+    .cita-editorial {
+      margin: 2.2rem 0;
+      padding: 1.35rem 1.6rem;
+      background-color: #ffffff;
+      border-left: 4px solid var(--vinotinto);
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--azul-pizarra);
+      box-shadow: 0 4px 14px rgba(44, 62, 80, 0.05);
+    }
+    .cita-autor {
+      display: block;
+      margin-top: 0.85rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    /* Bloque de cierre único: Tres frentes donde abrimos camino */
+    .cierre-interes {
+      max-width: 960px;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.5rem;
+    }
+    .cierre-box {
+      background-color: var(--azul-pizarra);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      border-top: 4px solid var(--vinotinto);
+    }
+    .cierre-box h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.55rem;
+      margin: 0 0 0.5rem;
+      color: #ffffff;
+    }
+    .cierre-box .cierre-sub {
+      margin: 0 0 1.75rem;
+      color: var(--gris-perla);
+      font-size: 0.96rem;
+    }
+    .frentes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .frente-card {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(209, 213, 219, 0.22);
+      border-radius: 8px;
+      padding: 1.35rem 1.25rem;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .frente-card:hover {
+      background-color: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-3px);
+    }
+    .frente-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F3D5DB;
+      margin-bottom: 0.35rem;
+    }
+    .frente-card h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.12rem;
+      margin: 0 0 0.45rem;
+      color: #ffffff;
+    }
+    .frente-card p {
+      margin: 0 0 1rem;
+      font-size: 0.88rem;
+      color: var(--gris-perla);
+      line-height: 1.5;
+    }
+    .frente-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Bloque de contacto */
+    .contacto-lead {
+      max-width: 780px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .lead-box {
+      background: #ffffff;
+      border: 1px solid var(--gris-perla);
+      border-top: 4px solid var(--azul-pizarra);
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(44, 62, 80, 0.06);
+    }
+    .lead-box h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      color: var(--azul-pizarra);
+      margin: 0 0 0.5rem;
+    }
+    .lead-box p {
+      font-size: 0.95rem;
+      color: #4B5563;
+      margin: 0 auto 1.4rem;
+      max-width: 540px;
+    }
+    .btn-correo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--vinotinto);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-correo:hover {
+      background-color: #631625;
+      transform: translateY(-2px);
+    }
+    .lead-nota {
+      display: block;
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: #6B7280;
+    }
+
+    /* Navegación */
+    .siguiente-pilar {
+      max-width: 780px;
+      margin: 0 auto 4rem;
+      padding: 1.5rem 1.5rem 0;
+      border-top: 1px solid var(--gris-perla);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .siguiente-pilar a {
+      text-decoration: none;
+      color: var(--vinotinto);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .siguiente-pilar a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      background-color: #1F2D3A;
+      color: var(--gris-perla);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hallazgos-grid,
+      .frentes-grid {
+        grid-template-columns: 1fr;
+      }
+      .hallazgos-wrapper {
+        margin-top: -2.5rem;
+      }
+      .hero-articulo {
+        min-height: 60vh;
+        padding: 4rem 1.5rem 5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-container">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="Servanda" class="logo-img" />
+          <div class="logo-text">
+            <span class="brand-name">SERVANDA</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="nosotros.html">Quiénes somos</a>
+        <a href="tutelas.html">Acción de Tutela</a>
+        <a href="transito.html">Frente a la Administración</a>
+        <a href="vida-comun.html">Derecho en la Vida Común</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada pantalla -->
+  <section class="hero-articulo">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Propósito · Filosofía Servanda</span>
+        <h1>Crear caminos donde no los había</h1>
+        <p class="hero-lead">
+          En Colombia sabemos lo que significa empezar sin ventajas y abrirse paso a pulso.
+          Por eso ejercemos el derecho con criterio, método y estrategia para construir
+          salidas reales cuando el panorama parece cerrado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hallazgos -->
+  <section class="hallazgos-wrapper" aria-label="Principios para abrir camino">
+    <div class="hallazgos-grid">
+      <article class="hallazgo-card">
+        <span class="hallazgo-label">Criterio 01</span>
+        <h3>Empezar con rigor</h3>
+        <p>No se necesitan privilegios para hacer las cosas bien: se necesita estudio constante, lectura técnica y honestidad frente a cada caso.</p>
+      </article>
+      <article class="hallazgo-card">
+        <span class="hallazgo-label">Criterio 02</span>
+        <h3>Estrategia, no inercia</h3>
+        <p>Cuando la respuesta automática es “no se puede”, analizamos el fondo jurídico y humano para encontrar alternativas viables y sostenibles.</p>
+      </article>
+      <article class="hallazgo-card">
+        <span class="hallazgo-label">Criterio 03</span>
+        <h3>Constancia en el proceso</h3>
+        <p>Los resultados sólidos se construyen paso a paso, con argumentos claros, pruebas organizadas y respeto por los tiempos de cada persona.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Desarrollo editorial -->
+  <main class="articulo-body">
+    <h2>La fuerza de abrirse espacio a pulso</h2>
+    <p>
+      Nuestra historia como país está llena de personas que salieron de lugares pequeños,
+      sin respaldo ni caminos pavimentados, y lograron construir un nombre propio a base
+      de disciplina. Esa misma mentalidad es la que guía a Servanda: no esperar a que las
+      condiciones sean perfectas para empezar a resolver.
+    </p>
+
+    <blockquote class="cita-editorial">
+      “La vida no es la que uno vivió, sino la que uno recuerda y cómo la recuerda para contarla.”
+      <span class="cita-autor">— Gabriel García Márquez</span>
+    </blockquote>
+
+    <p>
+      En el ámbito jurídico ocurre algo parecido. Muchas personas y emprendedores sienten
+      que el sistema está hecho solo para quien ya lo conoce o tiene grandes estructuras
+      detrás. Nosotros trabajamos para romper esa barrera: traducimos la norma, conectamos
+      los datos y trazamos una ruta comprensible para que cada quien pueda defender su
+      proyecto y sus derechos con fundamento.
+    </p>
+
+    <blockquote class="cita-editorial">
+      “Los sueños se alcanzan con esfuerzo, constancia y sin rendirse en la subida.”
+      <span class="cita-autor">— Nairo Quintana</span>
+    </blockquote>
+
+    <h2>Construir juntos la salida</h2>
+    <p>
+      Crear caminos no es prometer atajos mágicos; es caminar con el cliente desde el
+      diagnóstico hasta la ejecución. Ya sea frente a una entidad pública, en un conflicto
+      laboral o en un asunto de la vida cotidiana, nuestro compromiso es abrir opciones
+      claras donde antes solo había incertidumbre.
+    </p>
+  </main>
+
+  <!-- Bloque de cierre único: Tres frentes de servicio -->
+  <section class="cierre-interes">
+    <div class="cierre-box">
+      <h2>Tres frentes donde abrimos camino</h2>
+      <p class="cierre-sub">
+        Explora cómo aterrizamos esta filosofía en las áreas concretas en las que acompañamos a personas, emprendedores y empresas:
+      </p>
+      <div class="frentes-grid">
+        <a href="tutelas.html" class="frente-card">
+          <div>
+            <span class="frente-tag">Frente 01</span>
+            <h3>Acción de Tutela</h3>
+            <p>Protección ágil y rigurosa de derechos fundamentales cuando no hay otro camino oportuno.</p>
+          </div>
+          <span class="frente-link">Explorar →</span>
+        </a>
+        <a href="transito.html" class="frente-card">
+          <div>
+            <span class="frente-tag">Frente 02</span>
+            <h3>Frente a la Administración</h3>
+            <p>Peticiones, quejas y trámites de tránsito sustentados con normativa y evidencia.</p>
+          </div>
+          <span class="frente-link">Explorar →</span>
+        </a>
+        <a href="vida-comun.html" class="frente-card">
+          <div>
+            <span class="frente-tag">Frente 03</span>
+            <h3>Derecho en la Vida Común</h3>
+            <p>Documentos cotidianos, reclamaciones de consumo y acompañamiento interdisciplinario.</p>
+          </div>
+          <span class="frente-link">Explorar →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque de contacto -->
+  <section class="contacto-lead" aria-label="Contacto directo">
+    <div class="lead-box">
+      <h3>¿Quieres que te contactemos?</h3>
+      <p>Escríbenos directamente a nuestro correo para conversar sobre tu caso.</p>
+      <a
+        href="mailto:contacto@servanda.com.co?subject=Consulta%20desde%20Servanda"
+        class="btn-correo"
+      >
+        <span>Escribir a Servanda</span>
+        <span>→</span>
+      </a>
+      <span class="lead-nota">Se abrirá tu aplicación de correo.</span>
+    </div>
+  </section>
+
+  <!-- Navegación -->
+  <nav class="siguiente-pilar" aria-label="Navegación entre artículos">
+    <a href="articulo-convivencia.html">← Anterior: Ley como pacto de convivencia</a>
+    <a href="index.html">Volver al inicio →</a>
+  </nav>
+
+  <footer class="site-footer">
+    © 2026 Servanda · Derecho y Analítica
+  </footer>
+</body>
+</html>
